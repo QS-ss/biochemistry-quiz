@@ -2043,7 +2043,7 @@ window.BIOCHEM_DATA = {"metadata":{"title":"生物化学题库","source":"生物
   }
 
   const $ = (selector, root = document) => root.querySelector(selector);
-  const $ = (selector, root = document) => [...root.querySelectorAll(selector)];
+  const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
   const elements = {
     menuButton: $("#menuButton"),
@@ -2060,7 +2060,7 @@ window.BIOCHEM_DATA = {"metadata":{"title":"生物化学题库","source":"生物
     chapterList: $("#chapterList"),
     clearChapterButton: $("#clearChapterButton"),
     resetButton: $("#resetButton"),
-    modeButtons: $(".mode-button"),
+    modeButtons: $$(".mode-button"),
     practiceView: $("#practiceView"),
     browseView: $("#browseView"),
     practiceEyebrow: $("#practiceEyebrow"),
@@ -2084,7 +2084,7 @@ window.BIOCHEM_DATA = {"metadata":{"title":"生物化学题库","source":"生物
     answerText: $("#answerText"),
     prevButton: $("#prevButton"),
     nextButton: $("#nextButton"),
-    assessmentButtons: $(".assessment-button"),
+    assessmentButtons: $$(".assessment-button"),
     browseTitle: $("#browseTitle"),
     browseRandomButton: $("#browseRandomButton"),
     searchInput: $("#searchInput"),
@@ -2774,7 +2774,7 @@ window.BIOCHEM_DATA = {"metadata":{"title":"生物化学题库","source":"生物
     if (!button) return;
     browseFilter = button.dataset.filter;
     browseVisible = PAGE_SIZE;
-    $("button", elements.filterTabs).forEach((item) => {
+    $$("button", elements.filterTabs).forEach((item) => {
       item.classList.toggle("is-active", item === button);
     });
     renderBrowse();
@@ -2782,10 +2782,10 @@ window.BIOCHEM_DATA = {"metadata":{"title":"生物化学题库","source":"生物
 
   elements.toggleAllAnswersButton.addEventListener("click", () => {
     showAllListAnswers = !showAllListAnswers;
-    $(".list-answer", elements.questionList).forEach((answer) => {
+    $$(".list-answer", elements.questionList).forEach((answer) => {
       answer.hidden = !showAllListAnswers;
     });
-    $('.list-actions button[data-action="reveal"] span', elements.questionList).forEach(
+    $$('.list-actions button[data-action="reveal"] span', elements.questionList).forEach(
       (label) => {
         label.textContent = showAllListAnswers ? "收起答案" : "显示答案";
       },
