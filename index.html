@@ -1,0 +1,2848 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="生物化学题库：673 道题，按第 10 版教材章节整理，支持章节刷题、搜索、收藏与进度保存。"
+    />
+    <meta name="theme-color" content="#12352f" />
+    <title>生物化学题库 · 第 10 版</title>
+    <style>
+:root {
+  --paper: #f3f0e7;
+  --paper-deep: #e9e4d8;
+  --surface: #fffdf8;
+  --surface-soft: #f7f4eb;
+  --ink: #17312d;
+  --muted: #6e7b75;
+  --line: #d8d3c7;
+  --teal: #0b766e;
+  --teal-dark: #12352f;
+  --teal-soft: #dceee9;
+  --amber: #dfa044;
+  --amber-soft: #f6e8ca;
+  --coral: #d96853;
+  --coral-soft: #f6dfd9;
+  --shadow: 0 18px 55px rgba(32, 52, 45, 0.1);
+  --shadow-small: 0 7px 18px rgba(32, 52, 45, 0.08);
+  --radius-xl: 30px;
+  --radius-lg: 22px;
+  --radius-md: 14px;
+  --topbar-height: 76px;
+}
+
+html[data-theme="dark"] {
+  --paper: #15231f;
+  --paper-deep: #101b18;
+  --surface: #1d2e29;
+  --surface-soft: #192823;
+  --ink: #f4f1e8;
+  --muted: #aebbb4;
+  --line: #354942;
+  --teal: #5bc2b7;
+  --teal-dark: #0e2621;
+  --teal-soft: #263f38;
+  --amber: #f1b75b;
+  --amber-soft: #493a22;
+  --coral: #ef8c77;
+  --coral-soft: #4a2c26;
+  --shadow: 0 18px 55px rgba(0, 0, 0, 0.24);
+  --shadow-small: 0 7px 18px rgba(0, 0, 0, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--amber) 70%, transparent);
+  outline-offset: 3px;
+}
+
+svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.paper-texture {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.34;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(223, 160, 68, 0.17) 0 1px, transparent 1.4px),
+    radial-gradient(circle at 82% 75%, rgba(11, 118, 110, 0.12) 0 1px, transparent 1.4px),
+    linear-gradient(rgba(23, 49, 45, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 49, 45, 0.025) 1px, transparent 1px);
+  background-size: 29px 33px, 37px 31px, 48px 48px, 48px 48px;
+}
+
+.topbar {
+  position: relative;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: var(--topbar-height);
+  padding: 0 clamp(20px, 3.2vw, 54px);
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 82%, transparent);
+  background: color-mix(in srgb, var(--paper) 91%, transparent);
+  backdrop-filter: blur(18px);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.brand-mark {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 46px;
+  height: 46px;
+  color: #fffdf6;
+  border-radius: 14px;
+  background: var(--teal-dark);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;
+  font-weight: 700;
+  transform: rotate(-2deg);
+}
+
+.brand-mark i {
+  display: block;
+  width: 4px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--amber);
+  transform: rotate(24deg);
+}
+
+.brand strong,
+.brand small {
+  display: block;
+}
+
+.brand strong {
+  font-family: "STSong", "Songti SC", Georgia, serif;
+  font-size: 19px;
+  letter-spacing: 0.06em;
+}
+
+.brand small {
+  margin-top: 2px;
+  color: var(--muted);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 9px;
+  letter-spacing: 0.16em;
+}
+
+.topbar-summary {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.topbar-summary b {
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px;
+}
+
+.topbar-summary i {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--line);
+}
+
+.topbar-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 39px;
+  height: 39px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  cursor: pointer;
+  transition: 180ms ease;
+}
+
+.icon-button:hover {
+  border-color: var(--teal);
+  color: var(--teal);
+  transform: translateY(-1px);
+}
+
+.icon-button svg {
+  width: 18px;
+  height: 18px;
+}
+
+.menu-button {
+  display: none;
+}
+
+.menu-button > span {
+  position: absolute;
+  width: 15px;
+  height: 1.5px;
+  background: currentColor;
+}
+
+.menu-button > span:nth-child(1) {
+  transform: translateY(-5px);
+}
+
+.menu-button > span:nth-child(3) {
+  transform: translateY(5px);
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: 286px minmax(0, 1fr);
+  width: min(1500px, 100%);
+  min-height: calc(100vh - var(--topbar-height));
+  margin: 0 auto;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - var(--topbar-height));
+  padding: 30px 20px 18px;
+  overflow: hidden;
+  color: #e9eee8;
+  background:
+    radial-gradient(circle at 12% 0%, rgba(223, 160, 68, 0.2), transparent 24%),
+    linear-gradient(160deg, #153d35 0%, #102e29 58%, #0c2621 100%);
+}
+
+.sidebar::after {
+  position: absolute;
+  right: -58px;
+  bottom: 12%;
+  width: 150px;
+  height: 150px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 23px rgba(255, 255, 255, 0.02),
+    0 0 0 46px rgba(255, 255, 255, 0.015);
+  content: "";
+  pointer-events: none;
+}
+
+.study-summary {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px 14px;
+  align-items: start;
+  padding: 2px 6px 22px;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: var(--teal);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.sidebar .eyebrow {
+  color: #dfae5f;
+}
+
+.study-summary h2 {
+  margin: 0;
+  color: #f7f4e9;
+  font-family: "STSong", "Songti SC", Georgia, serif;
+  font-size: 23px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.progress-ring {
+  position: relative;
+  display: grid;
+  width: 64px;
+  height: 64px;
+  place-items: center;
+  border-radius: 50%;
+  background: conic-gradient(var(--amber) 0deg, rgba(255, 255, 255, 0.1) 0deg);
+}
+
+.progress-ring::before {
+  position: absolute;
+  inset: 5px;
+  border-radius: inherit;
+  background: #14362f;
+  content: "";
+}
+
+.progress-ring > div {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+.progress-ring strong,
+.progress-ring span {
+  display: block;
+}
+
+.progress-ring strong {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px;
+}
+
+.progress-ring span {
+  margin-top: 1px;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 8px;
+}
+
+.summary-copy {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 11px;
+}
+
+.summary-copy strong {
+  color: #f0bc64;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 14px;
+}
+
+.mode-nav {
+  display: grid;
+  gap: 7px;
+  padding: 16px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.11);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.11);
+}
+
+.mode-button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 11px;
+  border: 0;
+  border-radius: 14px;
+  color: rgba(255, 255, 255, 0.64);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: 180ms ease;
+}
+
+.mode-button:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.mode-button.is-active {
+  color: #17352f;
+  background: #f1e7ce;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+}
+
+.mode-icon {
+  display: grid;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.17);
+  border-radius: 10px;
+}
+
+.mode-button.is-active .mode-icon {
+  border-color: rgba(23, 53, 47, 0.16);
+}
+
+.mode-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.mode-button strong,
+.mode-button small {
+  display: block;
+}
+
+.mode-button strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.mode-button small {
+  margin-top: 2px;
+  opacity: 0.62;
+  font-size: 10px;
+}
+
+.chapter-panel {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  padding-top: 19px;
+}
+
+.sidebar-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6px 10px;
+  color: rgba(255, 255, 255, 0.53);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+}
+
+.sidebar-heading button {
+  padding: 0;
+  border: 0;
+  color: #dfae5f;
+  background: transparent;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.chapter-list {
+  display: grid;
+  gap: 3px;
+  padding-right: 3px;
+  overflow-y: auto;
+  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+  scrollbar-width: thin;
+}
+
+.chapter-button {
+  display: grid;
+  grid-template-columns: 25px minmax(0, 1fr) auto;
+  gap: 7px;
+  align-items: center;
+  width: 100%;
+  padding: 9px 8px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: rgba(255, 255, 255, 0.67);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: 160ms ease;
+}
+
+.chapter-button:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.chapter-button.is-active {
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.chapter-index {
+  color: #dfae5f;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+
+.chapter-name {
+  overflow: hidden;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chapter-count {
+  color: rgba(255, 255, 255, 0.37);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 10px;
+}
+
+.sidebar-footer {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 12px;
+  padding: 14px 5px 2px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.42);
+  font-size: 9px;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #6ac99a;
+  box-shadow: 0 0 0 3px rgba(106, 201, 154, 0.12);
+}
+
+.sidebar-footer button {
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  color: rgba(255, 255, 255, 0.55);
+  background: transparent;
+  font-size: 9px;
+  cursor: pointer;
+}
+
+.sidebar-footer button:hover {
+  color: #efc170;
+}
+
+.main-content {
+  position: relative;
+  min-width: 0;
+  padding: clamp(30px, 4.4vw, 62px) clamp(22px, 5vw, 76px) 55px;
+}
+
+.view {
+  width: min(880px, 100%);
+  margin: 0 auto;
+  animation: view-in 360ms ease both;
+}
+
+@keyframes view-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.view-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 29px;
+}
+
+.view-header h1 {
+  margin: 0;
+  font-family: "STSong", "Songti SC", Georgia, serif;
+  font-size: clamp(29px, 4vw, 42px);
+  font-weight: 600;
+  letter-spacing: 0.025em;
+}
+
+.header-actions {
+  display: flex;
+  gap: 9px;
+}
+
+.soft-button,
+.primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 16px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 180ms ease;
+}
+
+.soft-button {
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.soft-button:hover {
+  border-color: var(--teal);
+  color: var(--teal);
+}
+
+.soft-button.is-active {
+  border-color: var(--teal);
+  color: var(--teal);
+  background: var(--teal-soft);
+}
+
+.primary-button {
+  border: 1px solid var(--teal-dark);
+  color: #fffdf6;
+  background: var(--teal-dark);
+  box-shadow: 0 7px 16px rgba(18, 53, 47, 0.18);
+}
+
+.primary-button:hover {
+  background: #1a4b42;
+  transform: translateY(-1px);
+}
+
+.soft-button svg,
+.primary-button svg {
+  width: 16px;
+  height: 16px;
+}
+
+.progress-strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 20px;
+  align-items: center;
+  margin-bottom: 18px;
+  padding: 0 4px;
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.progress-label strong {
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 11px;
+}
+
+.progress-track {
+  grid-column: 1;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: var(--paper-deep);
+}
+
+.progress-track span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--teal), #55a68f);
+  transition: width 320ms ease;
+}
+
+.question-position {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  color: var(--muted);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.question-position span:first-child {
+  color: var(--ink);
+  font-size: 22px;
+}
+
+.question-position span:last-child,
+.question-position i {
+  font-size: 10px;
+  font-style: normal;
+}
+
+.quiz-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 470px;
+  padding: clamp(24px, 4.2vw, 42px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  background:
+    linear-gradient(125deg, color-mix(in srgb, var(--surface) 95%, var(--amber) 5%), var(--surface) 55%);
+  box-shadow: var(--shadow);
+  transition: opacity 150ms ease, transform 150ms ease;
+}
+
+.quiz-card.is-changing {
+  opacity: 0.2;
+  transform: translateY(5px);
+}
+
+.quiz-card-accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 7px;
+  height: 100%;
+  background: var(--amber);
+}
+
+.quiz-card-accent::after {
+  position: absolute;
+  top: 30px;
+  left: 0;
+  width: 7px;
+  height: 72px;
+  background: var(--teal);
+  content: "";
+}
+
+.quiz-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: clamp(32px, 6vw, 62px);
+}
+
+.chapter-pill,
+.question-type {
+  display: inline-flex;
+  align-items: center;
+  min-height: 25px;
+  padding: 0 10px;
+  border-radius: 99px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.chapter-pill {
+  color: #fff;
+  background: var(--teal);
+}
+
+.question-type {
+  margin-left: 5px;
+  color: var(--muted);
+  background: var(--surface-soft);
+}
+
+.question-tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.question-id {
+  color: var(--muted);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+.favorite-button {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition: 160ms ease;
+}
+
+.favorite-button:hover {
+  color: var(--amber);
+  border-color: var(--amber);
+  transform: rotate(-7deg);
+}
+
+.favorite-button.is-favorite {
+  color: #fff;
+  border-color: var(--amber);
+  background: var(--amber);
+}
+
+.favorite-button.is-favorite svg {
+  fill: currentColor;
+}
+
+.favorite-button svg {
+  width: 16px;
+  height: 16px;
+}
+
+.question-content {
+  max-width: 760px;
+}
+
+.question-kicker {
+  margin: 0 0 13px;
+  color: var(--amber);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+.question-content h2 {
+  margin: 0;
+  font-family: "STSong", "Songti SC", "Noto Serif SC", serif;
+  font-size: clamp(23px, 3.1vw, 32px);
+  font-weight: 600;
+  line-height: 1.72;
+  letter-spacing: 0.015em;
+}
+
+.recall-hint {
+  margin: 24px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.reveal-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: clamp(30px, 5vw, 52px);
+  padding: 16px 18px;
+  border: 1px dashed color-mix(in srgb, var(--teal) 45%, var(--line));
+  border-radius: 13px;
+  color: var(--teal);
+  background: color-mix(in srgb, var(--teal-soft) 55%, transparent);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 170ms ease;
+}
+
+.reveal-button:hover {
+  border-style: solid;
+  background: var(--teal-soft);
+}
+
+kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 25px;
+  height: 21px;
+  padding: 0 6px;
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  color: var(--muted);
+  background: var(--surface);
+  font-family: inherit;
+  font-size: 9px;
+  font-weight: 500;
+}
+
+.answer-panel {
+  margin-top: 22px;
+  padding: 22px;
+  border: 1px solid color-mix(in srgb, var(--teal) 22%, var(--line));
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--teal-soft) 58%, var(--surface));
+  animation: answer-in 260ms ease both;
+}
+
+@keyframes answer-in {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+}
+
+.answer-heading {
+  display: flex;
+  justify-content: space-between;
+  color: var(--teal);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.answer-heading span:last-child {
+  opacity: 0.5;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.answer-panel > p {
+  margin: 12px 0 21px;
+  color: var(--ink);
+  font-size: clamp(16px, 2vw, 20px);
+  font-weight: 600;
+  line-height: 1.75;
+}
+
+.self-assessment {
+  padding-top: 15px;
+  border-top: 1px solid color-mix(in srgb, var(--teal) 16%, transparent);
+}
+
+.self-assessment > p {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.self-assessment > div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.assessment-button {
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: var(--surface);
+  text-align: left;
+  cursor: pointer;
+  transition: 160ms ease;
+}
+
+.assessment-button:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-small);
+}
+
+.assessment-button span,
+.assessment-button small {
+  display: block;
+}
+
+.assessment-button span {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.assessment-button small {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.assessment-button.again:hover {
+  border-color: var(--coral);
+  color: var(--coral);
+}
+
+.assessment-button.fuzzy:hover {
+  border-color: var(--amber);
+  color: color-mix(in srgb, var(--amber) 80%, var(--ink));
+}
+
+.assessment-button.mastered:hover {
+  border-color: var(--teal);
+  color: var(--teal);
+}
+
+.practice-footer {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.practice-footer > p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 9px;
+  text-align: center;
+}
+
+.practice-footer > p span {
+  margin: 0 3px;
+  opacity: 0.5;
+}
+
+.nav-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  justify-self: start;
+  padding: 11px 4px;
+  border: 0;
+  color: var(--muted);
+  background: transparent;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.nav-button:hover {
+  color: var(--teal);
+}
+
+.nav-button.next {
+  justify-self: end;
+}
+
+.nav-button svg {
+  width: 15px;
+  height: 15px;
+}
+
+.nav-button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.browse-view {
+  width: min(1000px, 100%);
+}
+
+.browse-header {
+  align-items: center;
+}
+
+.library-controls {
+  position: relative;
+  z-index: 2;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-small);
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 50px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-soft);
+}
+
+.search-box:focus-within {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--teal) 10%, transparent);
+}
+
+.search-box svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--muted);
+}
+
+.search-box input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  color: var(--ink);
+  background: transparent;
+  font-size: 13px;
+}
+
+.search-box input::placeholder {
+  color: color-mix(in srgb, var(--muted) 78%, transparent);
+}
+
+.filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.filter-tabs button {
+  padding: 7px 13px;
+  border: 1px solid transparent;
+  border-radius: 99px;
+  color: var(--muted);
+  background: transparent;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.filter-tabs button:hover {
+  color: var(--ink);
+  background: var(--surface-soft);
+}
+
+.filter-tabs button.is-active {
+  border-color: var(--teal);
+  color: var(--teal);
+  background: var(--teal-soft);
+  font-weight: 600;
+}
+
+.library-result-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 26px 0 13px;
+  padding: 0 3px;
+}
+
+.library-result-bar p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.library-result-bar strong {
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 14px;
+}
+
+.library-result-bar button {
+  padding: 0;
+  border: 0;
+  color: var(--teal);
+  background: transparent;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.question-list {
+  display: grid;
+  gap: 11px;
+}
+
+.list-card {
+  position: relative;
+  padding: 21px 22px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  box-shadow: 0 3px 10px rgba(32, 52, 45, 0.03);
+  content-visibility: auto;
+  contain-intrinsic-size: 180px;
+  transition: 160ms ease;
+}
+
+.list-card:hover {
+  border-color: color-mix(in srgb, var(--teal) 42%, var(--line));
+  box-shadow: var(--shadow-small);
+}
+
+.list-card.is-mastered {
+  border-left: 3px solid var(--teal);
+}
+
+.list-card.is-review,
+.list-card.is-fuzzy {
+  border-left: 3px solid var(--amber);
+}
+
+.list-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.list-meta span:first-child {
+  color: var(--teal);
+  font-weight: 600;
+}
+
+.list-index {
+  margin-left: auto;
+  font-family: Georgia, "Times New Roman", serif;
+  letter-spacing: 0.05em;
+}
+
+.list-question {
+  margin: 0;
+  font-family: "STSong", "Songti SC", "Noto Serif SC", serif;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.68;
+}
+
+.list-answer {
+  margin: 14px 0 0;
+  padding: 12px 14px;
+  border-radius: 9px;
+  color: var(--teal);
+  background: var(--teal-soft);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.list-actions {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: 14px;
+  padding-top: 13px;
+  border-top: 1px solid color-mix(in srgb, var(--line) 72%, transparent);
+}
+
+.list-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  border: 0;
+  color: var(--muted);
+  background: transparent;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.list-actions button:hover {
+  color: var(--teal);
+}
+
+.list-actions button.is-active {
+  color: var(--amber);
+}
+
+.list-actions svg {
+  width: 14px;
+  height: 14px;
+}
+
+.list-status {
+  margin-left: auto;
+  padding: 4px 8px;
+  border-radius: 99px;
+  color: var(--muted);
+  background: var(--surface-soft);
+  font-size: 8px;
+}
+
+.list-card.is-mastered .list-status {
+  color: var(--teal);
+}
+
+.list-card.is-review .list-status,
+.list-card.is-fuzzy .list-status {
+  color: color-mix(in srgb, var(--amber) 75%, var(--ink));
+}
+
+.load-more-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 24px 0;
+}
+
+.load-more-button {
+  padding: 11px 22px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  color: var(--muted);
+  background: var(--surface);
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.load-more-button:hover {
+  border-color: var(--teal);
+  color: var(--teal);
+}
+
+.empty-state {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.empty-state > span {
+  display: grid;
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 17px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--muted);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 20px;
+}
+
+.empty-state h2 {
+  margin: 0 0 7px;
+  font-family: "STSong", "Songti SC", Georgia, serif;
+  font-size: 21px;
+}
+
+.empty-state p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.toast {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  z-index: 100;
+  padding: 11px 17px;
+  border-radius: 10px;
+  color: #fff;
+  background: #173b34;
+  box-shadow: var(--shadow);
+  font-size: 11px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition: 200ms ease;
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.help-dialog {
+  width: min(600px, calc(100vw - 36px));
+  padding: 34px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  color: var(--ink);
+  background: var(--surface);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.26);
+}
+
+.help-dialog::backdrop {
+  background: rgba(9, 24, 21, 0.62);
+  backdrop-filter: blur(5px);
+}
+
+.help-dialog h2 {
+  margin: 0 0 24px;
+  font-family: "STSong", "Songti SC", Georgia, serif;
+  font-size: 28px;
+}
+
+.dialog-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--muted);
+  background: transparent;
+  font-size: 19px;
+  cursor: pointer;
+}
+
+.help-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.help-grid > div {
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--surface-soft);
+}
+
+.help-grid strong {
+  color: var(--teal);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 11px;
+}
+
+.help-grid p {
+  margin: 9px 0 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.shortcut-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin-top: 22px;
+  padding: 15px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.shortcut-list span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.dialog-note {
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1.7;
+}
+
+.sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 49;
+  background: rgba(8, 24, 20, 0.5);
+  backdrop-filter: blur(3px);
+}
+
+@media (max-width: 1040px) {
+  .topbar-summary {
+    display: none;
+  }
+
+  .workspace {
+    grid-template-columns: 254px minmax(0, 1fr);
+  }
+
+  .sidebar {
+    padding-inline: 14px;
+  }
+
+  .main-content {
+    padding-inline: 30px;
+  }
+}
+
+@media (max-width: 820px) {
+  :root {
+    --topbar-height: 68px;
+  }
+
+  .topbar {
+    gap: 10px;
+    padding-inline: 16px;
+  }
+
+  .menu-button {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+  }
+
+  .brand-mark {
+    width: 39px;
+    height: 39px;
+    border-radius: 12px;
+    font-size: 13px;
+  }
+
+  .brand strong {
+    font-size: 16px;
+  }
+
+  .brand small {
+    display: none;
+  }
+
+  .topbar-actions {
+    margin-left: auto;
+  }
+
+  .workspace {
+    display: block;
+    min-height: calc(100vh - var(--topbar-height));
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 50;
+    width: min(310px, calc(100vw - 48px));
+    height: 100vh;
+    padding-top: 24px;
+    transform: translateX(-105%);
+    transition: transform 240ms ease;
+  }
+
+  .sidebar.is-open {
+    transform: translateX(0);
+    box-shadow: 20px 0 70px rgba(0, 0, 0, 0.28);
+  }
+
+  .main-content {
+    padding: 30px 18px 40px;
+  }
+
+  .view-header {
+    align-items: flex-start;
+    margin-bottom: 24px;
+  }
+
+  .view-header h1 {
+    font-size: 30px;
+  }
+
+  .quiz-card {
+    min-height: 430px;
+    padding: 25px 21px 24px 27px;
+  }
+
+  .quiz-meta {
+    margin-bottom: 38px;
+  }
+
+  .question-content h2 {
+    font-size: 23px;
+    line-height: 1.65;
+  }
+
+  .practice-footer {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .practice-footer > p {
+    display: none;
+  }
+
+  .browse-header .primary-button {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .theme-button {
+    display: none;
+  }
+
+  .header-actions .soft-button span {
+    display: none;
+  }
+
+  .header-actions .soft-button {
+    width: 42px;
+    padding: 0;
+  }
+
+  .header-actions .primary-button {
+    padding-inline: 13px;
+  }
+
+  .view-header {
+    gap: 12px;
+  }
+
+  .view-header h1 {
+    font-size: 25px;
+  }
+
+  .eyebrow {
+    font-size: 9px;
+  }
+
+  .progress-strip {
+    gap: 7px 12px;
+  }
+
+  .question-position span:first-child {
+    font-size: 18px;
+  }
+
+  .quiz-card {
+    min-height: 410px;
+    border-radius: 23px;
+  }
+
+  .quiz-meta {
+    margin-bottom: 31px;
+  }
+
+  .question-id {
+    display: none;
+  }
+
+  .question-content h2 {
+    font-size: 21px;
+  }
+
+  .reveal-button {
+    margin-top: 34px;
+  }
+
+  .self-assessment > div {
+    grid-template-columns: 1fr;
+  }
+
+  .assessment-button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+  }
+
+  .assessment-button small {
+    margin: 0;
+  }
+
+  .library-controls {
+    padding: 14px;
+  }
+
+  .search-box {
+    height: 46px;
+  }
+
+  .filter-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .filter-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-tabs button {
+    flex: none;
+  }
+
+  .list-card {
+    padding: 18px 16px 15px;
+  }
+
+  .list-question {
+    font-size: 15px;
+  }
+
+  .list-actions {
+    gap: 10px;
+  }
+
+  .list-actions button {
+    font-size: 9px;
+  }
+
+  .help-dialog {
+    padding: 28px 20px 22px;
+  }
+
+  .help-dialog h2 {
+    padding-right: 32px;
+    font-size: 23px;
+  }
+
+  .help-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .toast {
+    right: 16px;
+    bottom: 16px;
+    left: 16px;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+</style>
+  </head>
+  <body>
+    <div class="paper-texture" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <button
+        class="icon-button menu-button"
+        id="menuButton"
+        type="button"
+        aria-label="打开章节菜单"
+        aria-expanded="false"
+        aria-controls="sidebar"
+      >
+        <span></span><span></span><span></span>
+      </button>
+
+      <a class="brand" href="#" id="brandHome" aria-label="回到刷题首页">
+        <span class="brand-mark" aria-hidden="true">
+          <span>B</span><i></i><span>C</span>
+        </span>
+        <span>
+          <strong>生物化学题库</strong>
+          <small>BIOCHEM · STUDY EDITION</small>
+        </span>
+      </a>
+
+      <div class="topbar-summary">
+        <span><b>673</b> 题目</span>
+        <i></i>
+        <span><b>17</b> 章节</span>
+        <i></i>
+        <span>进度自动保存</span>
+      </div>
+
+      <div class="topbar-actions">
+        <button
+          class="icon-button theme-button"
+          id="themeButton"
+          type="button"
+          aria-label="切换深色模式"
+          title="切换深浅色"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v2.1M12 18.9V21M3 12h2.1M18.9 12H21M5.64 5.64 7.12 7.12M16.88 16.88l1.48 1.48M18.36 5.64l-1.48 1.48M7.12 16.88l-1.48 1.48" />
+            <circle cx="12" cy="12" r="4.1" />
+          </svg>
+        </button>
+        <button
+          class="icon-button help-button"
+          id="helpButton"
+          type="button"
+          aria-label="查看使用帮助"
+          title="使用方法"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M9.8 9.2a2.3 2.3 0 0 1 4.5.7c0 1.8-2.3 2-2.3 3.8M12 17.5h.01" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+    <div class="workspace">
+      <aside class="sidebar" id="sidebar" aria-label="题库导航">
+        <section class="study-summary">
+          <div>
+            <p class="eyebrow">TODAY'S PROGRESS</p>
+            <h2>学习进度</h2>
+          </div>
+          <div class="progress-ring" id="progressRing">
+            <div>
+              <strong id="masteredPercent">0%</strong>
+              <span>已掌握</span>
+            </div>
+          </div>
+          <p class="summary-copy">
+            已完成 <strong id="masteredCount">0</strong> / 673 题
+          </p>
+        </section>
+
+        <nav class="mode-nav" aria-label="功能">
+          <button class="mode-button is-active" type="button" data-mode="practice">
+            <span class="mode-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4.5 5.5h6A2.5 2.5 0 0 1 13 8v11.5H7a2.5 2.5 0 0 1-2.5-2.5z" />
+                <path d="M19.5 5.5h-4A2.5 2.5 0 0 0 13 8v11.5h4a2.5 2.5 0 0 0 2.5-2.5z" />
+              </svg>
+            </span>
+            <span><strong>刷题模式</strong><small>逐题回忆与自测</small></span>
+          </button>
+          <button class="mode-button" type="button" data-mode="browse">
+            <span class="mode-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 4.5h14v15H5z" />
+                <path d="M8 8h8M8 12h8M8 16h5" />
+              </svg>
+            </span>
+            <span><strong>题目总览</strong><small>搜索、收藏与复习</small></span>
+          </button>
+        </nav>
+
+        <section class="chapter-panel">
+          <div class="sidebar-heading">
+            <span>教材章节</span>
+            <button id="clearChapterButton" type="button">查看全部</button>
+          </div>
+          <div class="chapter-list" id="chapterList"></div>
+        </section>
+
+        <footer class="sidebar-footer">
+          <span class="status-dot"></span>
+          <span>本地保存 · 无需登录</span>
+          <button id="resetButton" type="button">清除记录</button>
+        </footer>
+      </aside>
+
+      <main class="main-content">
+        <section class="view practice-view" id="practiceView">
+          <header class="view-header">
+            <div>
+              <p class="eyebrow" id="practiceEyebrow">ALL CHAPTERS · 顺序练习</p>
+              <h1 id="practiceTitle">今天，从哪一章开始？</h1>
+            </div>
+            <div class="header-actions">
+              <button class="soft-button" id="randomOrderButton" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 7h3.5c4.7 0 4.9 10 9.5 10H20" />
+                  <path d="m17 14 3 3-3 3M4 17h3.5c1.6 0 2.6-1.1 3.5-2.5M18 4l2 2-2 2" />
+                  <path d="M20 4h-3c-1.5 0-2.6 1-3.5 2.4" />
+                </svg>
+                <span>随机顺序</span>
+              </button>
+              <button class="primary-button compact" id="drawQuestionButton" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 3v18M3 12h18" />
+                </svg>
+                抽一道
+              </button>
+            </div>
+          </header>
+
+          <div class="progress-strip">
+            <div class="progress-label">
+              <span id="deckMasteredTitle">当前范围掌握</span>
+              <strong id="deckMasteredLabel">0 / 673</strong>
+            </div>
+            <div class="progress-track"><span id="deckProgressBar"></span></div>
+            <div class="question-position">
+              <span id="questionPosition">01</span>
+              <i>/</i>
+              <span id="deckLength">673</span>
+            </div>
+          </div>
+
+          <article class="quiz-card" id="quizCard">
+            <div class="quiz-card-accent" aria-hidden="true"></div>
+            <div class="quiz-meta">
+              <div>
+                <span class="chapter-pill" id="questionChapter">第一章</span>
+                <span class="question-type" id="questionType">回忆题</span>
+              </div>
+              <div class="question-tools">
+                <span class="question-id" id="questionId">C01 / Q001</span>
+                <button
+                  class="favorite-button"
+                  id="favoriteButton"
+                  type="button"
+                  aria-label="收藏这道题"
+                  title="收藏"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="question-content">
+              <p class="question-kicker">QUESTION</p>
+              <h2 id="questionText"></h2>
+              <p class="recall-hint" id="recallHint">
+                先在脑中作答，再查看参考答案
+              </p>
+            </div>
+
+            <button class="reveal-button" id="revealButton" type="button">
+              <span>显示参考答案</span>
+              <kbd>Space</kbd>
+            </button>
+
+            <section class="answer-panel" id="answerPanel" hidden>
+              <div class="answer-heading">
+                <span>参考答案</span>
+                <span>ANSWER</span>
+              </div>
+              <p id="answerText"></p>
+              <div class="self-assessment">
+                <p>回答得怎么样？</p>
+                <div>
+                  <button class="assessment-button again" type="button" data-status="review">
+                    <span>再练一次</span><small>还不熟</small>
+                  </button>
+                  <button class="assessment-button fuzzy" type="button" data-status="fuzzy">
+                    <span>有印象</span><small>需巩固</small>
+                  </button>
+                  <button class="assessment-button mastered" type="button" data-status="mastered">
+                    <span>已掌握</span><small>下一题</small>
+                  </button>
+                </div>
+              </div>
+            </section>
+          </article>
+
+          <footer class="practice-footer">
+            <button class="nav-button" id="prevButton" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+              上一题
+            </button>
+            <p><kbd>←</kbd><kbd>→</kbd> 切换题目 <span>·</span> <kbd>F</kbd> 收藏</p>
+            <button class="nav-button next" id="nextButton" type="button">
+              下一题
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+            </button>
+          </footer>
+        </section>
+
+        <section class="view browse-view" id="browseView" hidden>
+          <header class="view-header browse-header">
+            <div>
+              <p class="eyebrow">QUESTION LIBRARY · 673 ITEMS</p>
+              <h1 id="browseTitle">题目总览</h1>
+            </div>
+            <button class="primary-button compact" id="browseRandomButton" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 7h3.5c4.7 0 4.9 10 9.5 10H20" />
+                <path d="m17 14 3 3-3 3M18 4l2 2-2 2M20 4h-3c-1.5 0-2.6 1-3.5 2.4" />
+              </svg>
+              随机来一道
+            </button>
+          </header>
+
+          <section class="library-controls">
+            <label class="search-box">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="6.5" />
+                <path d="m16 16 4 4" />
+              </svg>
+              <input
+                id="searchInput"
+                type="search"
+                placeholder="搜索题干、答案或知识点…"
+                autocomplete="off"
+              />
+              <kbd>/</kbd>
+            </label>
+            <div class="filter-tabs" id="filterTabs" aria-label="题目筛选">
+              <button class="is-active" type="button" data-filter="all">全部</button>
+              <button type="button" data-filter="unseen">未学习</button>
+              <button type="button" data-filter="favorite">收藏</button>
+              <button type="button" data-filter="review">待复习</button>
+              <button type="button" data-filter="mastered">已掌握</button>
+            </div>
+          </section>
+
+          <div class="library-result-bar">
+            <p>找到 <strong id="resultCount">673</strong> 道题</p>
+            <button id="toggleAllAnswersButton" type="button">全部显示答案</button>
+          </div>
+
+          <div class="question-list" id="questionList"></div>
+          <div class="load-more-wrap">
+            <button class="load-more-button" id="loadMoreButton" type="button">
+              加载更多题目
+            </button>
+          </div>
+          <div class="empty-state" id="emptyState" hidden>
+            <span>∅</span>
+            <h2>没有找到匹配的题目</h2>
+            <p>换个关键词，或切换到其他筛选条件试试。</p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <dialog class="help-dialog" id="helpDialog">
+      <button class="dialog-close" id="dialogCloseButton" type="button" aria-label="关闭">
+        ×
+      </button>
+      <p class="eyebrow">QUICK GUIDE</p>
+      <h2>如何使用这本题库</h2>
+      <div class="help-grid">
+        <div>
+          <strong>01 · 回忆</strong>
+          <p>先看题干，在脑中或纸上作答，再打开参考答案。</p>
+        </div>
+        <div>
+          <strong>02 · 自测</strong>
+          <p>按熟悉程度标记题目，“待复习”会自动沉淀下来。</p>
+        </div>
+        <div>
+          <strong>03 · 巩固</strong>
+          <p>从题目总览搜索、收藏，集中复习薄弱章节。</p>
+        </div>
+      </div>
+      <div class="shortcut-list">
+        <span><kbd>Space</kbd> 显示答案</span>
+        <span><kbd>←</kbd><kbd>→</kbd> 切换题目</span>
+        <span><kbd>F</kbd> 收藏</span>
+        <span><kbd>/</kbd> 搜索</span>
+      </div>
+      <p class="dialog-note">
+        所有学习记录只保存在当前浏览器中，不需要注册，也不会上传。
+      </p>
+    </dialog>
+
+    <script>
+window.BIOCHEM_DATA = {"metadata":{"title":"生物化学题库","source":"生物化学题库合并版（按第10版教材章节）","totalQuestions":673,"totalChapters":17,"generatedAt":"2026-12-03T14:20:29.165Z"},"chapters":[{"index":1,"title":"蛋白质的结构与功能","expectedCount":90,"actualCount":90},{"index":2,"title":"酶与酶促反应","expectedCount":37,"actualCount":37},{"index":3,"title":"核酸的结构与功能","expectedCount":100,"actualCount":100},{"index":4,"title":"水和无机元素","expectedCount":7,"actualCount":7},{"index":5,"title":"维生素","expectedCount":23,"actualCount":23},{"index":6,"title":"糖代谢","expectedCount":45,"actualCount":45},{"index":7,"title":"脂质代谢","expectedCount":39,"actualCount":39},{"index":8,"title":"氨基酸代谢","expectedCount":101,"actualCount":101},{"index":9,"title":"生物氧化","expectedCount":45,"actualCount":45},{"index":10,"title":"核苷酸代谢","expectedCount":66,"actualCount":66},{"index":11,"title":"代谢的整合与调节","expectedCount":2,"actualCount":2},{"index":12,"title":"DNA的合成","expectedCount":27,"actualCount":27},{"index":13,"title":"RNA的生物合成","expectedCount":40,"actualCount":40},{"index":14,"title":"蛋白质的合成","expectedCount":2,"actualCount":2},{"index":15,"title":"肝的生物化学","expectedCount":19,"actualCount":19},{"index":16,"title":"血液的生物化学","expectedCount":18,"actualCount":18},{"index":17,"title":"临床综合","expectedCount":12,"actualCount":12}],"questions":[{"id":"c01-q001","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":1,"number":1,"type":"recall","question":"使血清白蛋白（pI为4.7）带正电荷的溶液pH是","answer":"4.0"},{"id":"c01-q002","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":2,"number":2,"type":"recall","question":"维持蛋白质分子中α-螺旋和β-折叠中的化学键是","answer":"氢键"},{"id":"c01-q003","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":3,"number":3,"type":"recall","question":"下列蛋白质中，具有锌指模序的是","answer":"转录因子"},{"id":"c01-q004","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":4,"number":4,"type":"recall","question":"形成血浆胶体渗透压的主要物质是","answer":"白蛋白"},{"id":"c01-q005","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":5,"number":5,"type":"recall","question":"维系蛋白质分子一级结构的化学键是","answer":"肽键"},{"id":"c01-q006","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":6,"number":6,"type":"recall","question":"血浆胶体渗透压主要来自","answer":"清(白)蛋白"},{"id":"c01-q007","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":7,"number":7,"type":"recall","question":"变性蛋白质的主要特点是","answer":"生物学活性丧失"},{"id":"c01-q008","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":8,"number":8,"type":"recall","question":"维系蛋白质分子中α-螺旋的化学键是","answer":"氢键"},{"id":"c01-q009","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":9,"number":9,"type":"recall","question":"蛋白质二级结构是指分子中","answer":"局部主链的空间构象"},{"id":"c01-q010","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":10,"number":10,"type":"recall","question":"在血浆蛋白电泳中，泳动最慢的蛋白质是","answer":"γ-球蛋白"},{"id":"c01-q011","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":11,"number":11,"type":"recall","question":"蛋白质合成后经化学修饰的氨基酸是","answer":"羟脯氨酸"},{"id":"c01-q012","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":12,"number":12,"type":"recall","question":"下列关于肽键性质和组成的叙述正确的是","answer":"肽键有一定程度双键性质"},{"id":"c01-q013","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":13,"number":13,"type":"recall","question":"转运游离脂肪酸的是","answer":"清（白）蛋白"},{"id":"c01-q014","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":14,"number":14,"type":"recall","question":"含巯基的氨基酸是","answer":"半胱氨酸"},{"id":"c01-q015","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":15,"number":15,"type":"recall","question":"健康人血白蛋白（白蛋白)主要用于","answer":"低血容量性休克的扩容治疗"},{"id":"c01-q016","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":16,"number":16,"type":"recall","question":"天然蛋白质中不含有的氨基酸是","answer":"鸟氨酸"},{"id":"c01-q017","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":17,"number":17,"type":"recall","question":"亚基解聚时","answer":"四级结构破坏"},{"id":"c01-q018","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":18,"number":18,"type":"recall","question":"引起疯牛病和人类克-雅病库鲁病等的病原因子是","answer":"肮病毒（肮粒）"},{"id":"c01-q019","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":19,"number":19,"type":"recall","question":"关于蛋白质二级结构的叙述正确的是指","answer":"局部主链的空间构象"},{"id":"c01-q020","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":20,"number":20,"type":"recall","question":"下列属于酸性氨基酸的是","answer":"谷氨酸"},{"id":"c01-q021","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":21,"number":21,"type":"recall","question":"下列对蛋白质变性的描述中，正确的是","answer":"蛋白质沉淀不一定就是变性"},{"id":"c01-q022","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":22,"number":22,"type":"recall","question":"蛋白酶水解时","answer":"一级结构破坏"},{"id":"c01-q023","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":23,"number":23,"type":"recall","question":"下列有关蛋白质变性的叙述，错误的是","answer":"去除变性因素后变性蛋白质都可以复原"},{"id":"c01-q024","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":24,"number":24,"type":"recall","question":"血浆胶体渗透压决定于","answer":"血浆白蛋白含量"},{"id":"c01-q025","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":25,"number":25,"type":"recall","question":"蛋白水解酶直接使","answer":"一级结构破坏"},{"id":"c01-q026","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":26,"number":26,"type":"recall","question":"蛋白质一级结构是指","answer":"氨基酸的排列顺序"},{"id":"c01-q027","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":27,"number":27,"type":"recall","question":"属于酸性氨基酸的是","answer":"谷氨酸"},{"id":"c01-q028","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":28,"number":28,"type":"recall","question":"属于必需氨基酸的是","answer":"甲硫氨酸"},{"id":"c01-q029","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":29,"number":29,"type":"recall","question":"天然血型抗体","answer":"IgM"},{"id":"c01-q030","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":30,"number":30,"type":"recall","question":"维持蛋白质分子中α-螺旋和β-折叠中的化学键","answer":"氢键"},{"id":"c01-q031","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":31,"number":31,"type":"recall","question":"可能发生新生儿ABO 溶血病的是","answer":"母亲为O型血，婴儿为A型或B型"},{"id":"c01-q032","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":32,"number":32,"type":"recall","question":"有关蛋白质α螺旋结构，错误的是","answer":"稳定a 螺旋结构的是离子键"},{"id":"c01-q033","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":33,"number":33,"type":"recall","question":"下列不属于维系蛋白质三级结构的化学键的是","answer":"肽键"},{"id":"c01-q034","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":34,"number":34,"type":"recall","question":"可导致输血反应的天然抗体类型是","answer":"lgM"},{"id":"c01-q035","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":35,"number":35,"type":"recall","question":"不存在于人体蛋白质分子中的氨基酸是","answer":"鸟氨酸"},{"id":"c01-q036","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":36,"number":36,"type":"recall","question":"维系蛋白质二级结构稳定的主要化学键是","answer":"氢键"},{"id":"c01-q037","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":37,"number":37,"type":"recall","question":"多肽中肽键的本质是","answer":"酰胺键"},{"id":"c01-q038","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":38,"number":38,"type":"recall","question":"血浆蛋白浓度降低所致水肿的原因是","answer":"血浆胶体渗透压降低"},{"id":"c01-q039","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":39,"number":39,"type":"recall","question":"女，40 岁。双下肢水肿9 天，尿量减少2 天。查体: BP150/100mmHg，双下肢重度水口服泼尼松、间断静脉滴注白蛋白及呋塞米。应用白蛋白的目的 为","answer":"提高血浆胶体渗透压"},{"id":"c01-q040","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":40,"number":40,"type":"recall","question":"下列关于蛋白质理化性质的描述，正确的是","answer":"溶液pH 值为等电点时形成兼性离子"},{"id":"c01-q041","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":41,"number":41,"type":"recall","question":"某一蛋白质样品测出含氮量为5g，此样品的蛋白质大致含量约为","answer":"31.25g"},{"id":"c01-q042","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":42,"number":42,"type":"judgment","question":"蛋白质是由C、H、O、N、P 等基本元素组成：（判断）","answer":"错"},{"id":"c01-q043","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":43,"number":43,"type":"judgment","question":"蛋白质广泛存在于生物界，从简单的低等生物到复杂的高等生物都含有蛋白质，可以说没 有蛋白质就没有生命：（判断）","answer":"对"},{"id":"c01-q044","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":44,"number":44,"type":"judgment","question":"酸性氨基酸R-侧链含有羧基，在体内常解离释放出H+，分子带负电荷：（判断）","answer":"对"},{"id":"c01-q045","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":45,"number":45,"type":"recall","question":"下面哪种氨基酸是碱性氨基酸","answer":"组氨酸"},{"id":"c01-q046","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":46,"number":46,"type":"recall","question":"下列有关谷胱甘肽的叙述正确的是","answer":"谷胱甘肽中谷氨酸的a 羧基是游离的"},{"id":"c01-q047","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":47,"number":47,"type":"recall","question":"常出现于肽链转角结构中的氨基酸为","answer":"脯氨酸"},{"id":"c01-q048","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":48,"number":48,"type":"recall","question":"在各种蛋白质中含量相近的元素是","answer":"氮"},{"id":"c01-q049","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":49,"number":49,"type":"recall","question":"280nm 波长处有吸收峰的氨基酸为","answer":"色氨酸"},{"id":"c01-q050","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":50,"number":50,"type":"recall","question":"下列哪种氨基酸不属于必需氨基酸","answer":"Arg"},{"id":"c01-q051","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":51,"number":51,"type":"recall","question":"连接氨基酸的键","answer":"肽键"},{"id":"c01-q052","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":52,"number":52,"type":"recall","question":"当溶液的pH 与某种氨基酸的pl 一致时，该氨基酸在此溶液中的存在形式是","answer":"兼性离子"},{"id":"c01-q053","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":53,"number":53,"type":"recall","question":"Lys 的PI=9.74，在不同PH 缓冲液中的电泳方向，下面哪种说法是正确的","answer":"在PH=5 时，泳向负极"},{"id":"c01-q054","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":54,"number":54,"type":"recall","question":"下列有关氨基酸的叙述，错误的是","answer":"脯氨酸和酪氨酸都是极性氨基酸"},{"id":"c01-q055","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":55,"number":55,"type":"recall","question":"组成蛋白质的基本单位大都是","answer":"L-a-氨基酸"},{"id":"c01-q056","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":56,"number":56,"type":"recall","question":"蛋白质分子中能吸收紫外光的氨基酸有","answer":"苯丙氨酸、色氨酸、酪氨酸"},{"id":"c01-q057","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":57,"number":57,"type":"recall","question":"下列各组氨基酸中都含有羟基的是","answer":"丝氨酸、苏氨酸"},{"id":"c01-q058","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":58,"number":58,"type":"recall","question":"下列哪些是酸性氨基酸","answer":"天冬氨酸、谷氨酸"},{"id":"c01-q059","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":59,"number":59,"type":"recall","question":"合成蛋白质后经前体修饰转变而来的氨基酸是","answer":"羟脯氨酸、羟赖氨酸"},{"id":"c01-q060","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":60,"number":60,"type":"recall","question":"脯氨酸属于","answer":"非极性疏水氨基酸、亚氨基酸"},{"id":"c01-q061","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":61,"number":61,"type":"recall","question":"亮氨酸拉链属于蛋白质的","answer":"模序结构"},{"id":"c01-q062","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":62,"number":62,"type":"recall","question":"没有共轭双键的氨基酸是","answer":"Leu"},{"id":"c01-q063","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":63,"number":63,"type":"recall","question":"下列哪一种物质不属于生物活性肽","answer":"血红素"},{"id":"c01-q064","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":64,"number":64,"type":"recall","question":"甲硫氨酸属于","answer":"含硫氨基酸"},{"id":"c01-q065","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":65,"number":65,"type":"recall","question":"含有疏水侧链的氨基酸有","answer":"苯丙氨酸、异亮氨酸"},{"id":"c01-q066","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":66,"number":66,"type":"recall","question":"不含有硫原子的氨基酸是","answer":"色氨酸"},{"id":"c01-q067","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":67,"number":67,"type":"recall","question":"芳香族氨基酸包括","answer":"苯丙氨酸、色氨酸、酪氨酸"},{"id":"c01-q068","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":68,"number":68,"type":"recall","question":"组氨酸缩写","answer":"His"},{"id":"c01-q069","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":69,"number":69,"type":"recall","question":"参与合成蛋白质的氨基酸","answer":"除甘氨酸外均为L 构型"},{"id":"c01-q070","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":70,"number":70,"type":"recall","question":"ABO 血型系统的主要抗体是","answer":"IgM"},{"id":"c01-q071","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":71,"number":71,"type":"recall","question":"“不同蛋白质有不同的空间构象\"所指的含义是","answer":"一级结构决定高级结构"},{"id":"c01-q072","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":72,"number":72,"type":"recall","question":"蛋白质的空间构象主要取决于肽链中的结构是","answer":"氨基酸序列"},{"id":"c01-q073","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":73,"number":73,"type":"recall","question":"下列蛋白质中，具有锌指模序的是","answer":"转录因子.转录内子"},{"id":"c01-q074","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":74,"number":74,"type":"recall","question":"与疯牛病发病相关的机制是","answer":"蛋白质构象改变"},{"id":"c01-q075","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":75,"number":75,"type":"recall","question":"与镰形红细胞贫血发病相关的机制是","answer":"DNA 点突变"},{"id":"c01-q076","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":76,"number":76,"type":"recall","question":"使血清白蛋白（pl 为4.7）带正电荷的溶液pH 是","answer":"4.0"},{"id":"c01-q077","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":77,"number":77,"type":"recall","question":"镰刀形红细胞贫血患者血红蛋白β基因链上CTC 转变成CAC，这种 突变是","answer":"错义突变"},{"id":"c01-q078","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":78,"number":78,"type":"recall","question":"下列关于CO 影响血氧运输的叙述，错误的是","answer":"CO 中毒时血O2 分压下降"},{"id":"c01-q079","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":79,"number":79,"type":"recall","question":"血浆蛋白质的功能有","answer":"维持血浆胶体渗透压、维持血浆正常pH、运输作用、免疫作用"},{"id":"c01-q080","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":80,"number":80,"type":"recall","question":"蛋白质α-螺旋的特点是","answer":"氨基酸侧链伸向螺旋外侧"},{"id":"c01-q081","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":81,"number":81,"type":"recall","question":"“α-螺旋-β-转角-α-螺旋“属于的蛋白质结构是","answer":"模体"},{"id":"c01-q082","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":82,"number":82,"type":"recall","question":"蛋白质肽键的化学本质是","answer":"酰胺键"},{"id":"c01-q083","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":83,"number":83,"type":"recall","question":"在高原上或者高空中，若血液中PaO2≥60 mmHg，则此时Hb 的氧 饱和度至少是","answer":"90%"},{"id":"c01-q084","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":84,"number":84,"type":"recall","question":"蛋白质常发生磷酸化的氨基酸残基有","answer":"丝氨酸、苏氨酸、酪氨酸"},{"id":"c01-q085","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":85,"number":85,"type":"recall","question":"亮氨酸拉链属于蛋白质的哪种结构","answer":"模体"},{"id":"c01-q086","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":86,"number":86,"type":"recall","question":"不阻碍Hb 结合O2，但阻碍HbO2 释放O2 的因素是","answer":"2,3-DPG 减少"},{"id":"c01-q087","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":87,"number":87,"type":"recall","question":"既阻碍Hb 与O2 结合，又阻碍HbO2 释放O2 的因素是","answer":"CO 中毒"},{"id":"c01-q088","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":88,"number":88,"type":"recall","question":"ABO 血型中，O 型血红细胞表面具有的抗原是","answer":"H 抗原"},{"id":"c01-q089","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":89,"number":89,"type":"recall","question":"能够证明蛋白质一级结构是空间构象基础的例子是","answer":"尿素对核糖核酸酶结构的影响"},{"id":"c01-q090","chapterIndex":1,"chapterTitle":"蛋白质的结构与功能","localNumber":90,"number":90,"type":"recall","question":"下列属于蛋白质结构域结构层次的是","answer":"三级结构"},{"id":"c02-q001","chapterIndex":2,"chapterTitle":"酶与酶促反应","localNumber":1,"number":1,"type":"recall","question":"在急性胰腺炎发病过程中起关键作用的酶是","answer":"胰蛋白酶"},{"id":"c02-q002","chapterIndex":2,"chapterTitle":"酶与酶促反应","localNumber":2,"number":2,"type":"recall","question":"有机磷中毒时，患者的呼吸气味常是","answer":"蒜臭味"},{"id":"c02-q003","chapterIndex":2,"chapterTitle":"酶与酶促反应","localNumber":3,"number":3,"type":"recall","question":"酶通过选择特异结构的底物进行催化，但不包括的底物是","answer":"同类底物新底物"},{"id":"c02-q004","chapterIndex":2,"chapterTitle":"酶与酶促反应","localNumber":4,"number":4,"type":"recall","question":"关于酶促反应调节的叙述，错误的是","answer":"酶蛋白合成是酶的快速调节"},{"id":"c02-q005","chapterIndex":2,"chapterTitle":"酶与酶促反应","localNumber":5,"number":5,"type":"recall","question":"酶化学修饰调节最多见的是","answer":"磷酸化/去磷酸化"},{"id":"c02-q006","chapterIndex":2,"chapterTitle":"酶与酶促反应","localNumber":6,"number":6,"type":"recall","question":"全酶是指","answer":"酶蛋白与辅助因子的结合物"},{"id":"c02-q007","chapterIndex":2,"chapterTitle":"酶与酶促反应","localNumber":7,"number":7,"type":"recall","question":"下列关于辅助因子的叙述中正确的是","answer":"结合酶中的非蛋白部分"},{"id":"c02-q008","chapterIndex":2,"chapterTitle":"酶与酶促反应","localNumber":8,"number":8,"type":"recall","question":"下列关于酶的叙述正确的是","answer":"所有的酶都有活性中心"},{"id":"c02-q009","chapterIndex":2,"chapterTitle":"酶与酶促反应","localNumber":9,"number":9,"type":"recall","question":"关于酶的活性中心叙述正确的是","answer":"酶的活性中心直接参与底物转变为产物的反应过程"},{"id":"c02-q010","chapterIndex":2,"chapterTitle":"酶与酶促反应","localNumber":10,"number":10,"type":"recall","question":"同工酶是指","answer":"催化相同的化学反应的酶"},{"id":"c02-q011","chapterIndex":2,"chapterTitle":"酶与酶促反应","localNumber":11,"number":11,"type":"recall","question":"含LDH 最丰富的组织是","answer":"心肌"},{"id":"c02-q012","chapterIndex":2,"chapterTitle":"酶与酶促反应","localNumber":12,"number":12,"type":"recall","question":"唾液淀粉酶经透析后，水解淀粉的能力显著降低，其原因是","answer":"失去了CI"},{"id":"c02-q013","chapterIndex":2,"chapterTitle":"酶与酶促反应","localNumber":13,"number":13,"type":"recall","question":"酶促反应中决定酶专一性的是","answer":"酶蛋白"},{"id":"c02-q014","chapterIndex":2,"chapterTitle":"酶与酶促反应","localNumber":14,"number":14,"type":"recall","question":"酶促反应中，决定反应特异性的是","answer":"酶蛋白"},{"id":"c02-q015","chapterIndex":2,"chapterTitle":"酶与酶促反应","localNumber":15,"number":15,"type":"recall","question":"酶催化作用对能量的影响在于","answer":"降低反应活化能能"},{"id":"c02-q016","chapterIndex":2,"chapterTitle":"酶与酶促反应","localNumber":16,"number":16,"type":"recall","question":"酶催化反应的过程中，形成酶-底物复合物，此时","answer":"酶和底物的构象都发生变化"},{"id":"c02-q017","chapterIndex":2,"chapterTitle":"酶与酶促反应","localNumber":17,"number":17,"type":"recall","question":"酶作用的专一性(特异性)是指","answer":"一种酶只作用于一类化合物或一定的化学键,催化一定化学反应,得到一定的产物"},{"id":"c02-q018","chapterIndex":2,"chapterTitle":"酶与酶促反应","localNumber":18,"number":18,"type":"recall","question":"下列哪一项不是酶具有高催化效率的因素","answer":"加热"},{"id":"c02-q019","chapterIndex":2,"chapterTitle":"酶与酶促反应","localNumber":19,"number":19,"type":"recall","question":"关于诱导契合学说，正确的是","answer":"底物与酶相互诱导、相互变形、相互适应"},{"id":"c02-q020","chapterIndex":2,"chapterTitle":"酶与酶促反应","localNumber":20,"number":20,"type":"recall","question":"酶催化作用的机制可能是","answer":"邻近效应与定向作用、共价催化作用、酸碱催化作用、表面效应"},{"id":"c02-q021","chapterIndex":2,"chapterTitle":"酶与酶促反应","localNumber":21,"number":21,"type":"recall","question":"Km 值是指反应速度为1/2Vmax 时的","answer":"底物浓度"},{"id":"c02-q022","chapterIndex":2,"chapterTitle":"酶与酶促反应","localNumber":22,"number":22,"type":"recall","question":"男性，45 岁，酗酒后8 小时出现中上腹疼痛，放射至两侧腰部，伴恶心呕吐。体检腹部 有压痛、肌紧张及两侧腰腹部脉搏110 次/分，最可能的诊断是","answer":"急性胰腺炎"},{"id":"c02-q023","chapterIndex":2,"chapterTitle":"酶与酶促反应","localNumber":23,"number":23,"type":"recall","question":"男性，45 岁，酗酒后8 小时出现中上腹疼痛，放射至两侧腰 部，伴恶心呕吐。体检腹部有斑，血压75/55mmHg，脉搏110 次/分下列检查应首先选择","answer":"血清淀粉酶测定"},{"id":"c02-q024","chapterIndex":2,"chapterTitle":"酶与酶促反应","localNumber":24,"number":24,"type":"recall","question":"下列有关酶的叙述，正确的是","answer":"能显著地降低反应活化能"},{"id":"c02-q025","chapterIndex":2,"chapterTitle":"酶与酶促反应","localNumber":25,"number":25,"type":"recall","question":"TPP 中所含的维生素是","answer":"维生素B,"},{"id":"c02-q026","chapterIndex":2,"chapterTitle":"酶与酶促反应","localNumber":26,"number":26,"type":"recall","question":"辅酶A 中所含的维生素是","answer":"泛酸"},{"id":"c02-q027","chapterIndex":2,"chapterTitle":"酶与酶促反应","localNumber":27,"number":27,"type":"recall","question":"下列有关急性胰腺炎的各项检查中，最早出现异常的是","answer":"血清淀粉酶"},{"id":"c02-q028","chapterIndex":2,"chapterTitle":"酶与酶促反应","localNumber":28,"number":28,"type":"recall","question":"女，42 岁，参加宴会后突发中上腹持续性疼痛伴恶心、呕吐8 小时来诊，既往无胃病史。重压痛及轻度肌紧张，肝浊音界正常，Murphy 征阴性，肠鸣音正常。最 可能的诊断是","answer":"急性胰腺炎"},{"id":"c02-q029","chapterIndex":2,"chapterTitle":"酶与酶促反应","localNumber":29,"number":29,"type":"recall","question":"女，42 岁，参加宴会后突发中上腹持续性疼痛伴恶心呕吐8 小 时来诊，既往无胃病史。查压痛及轻度肌紧张，肝浊音界正常，Murphy 征阴性，肠鸣音正常。为明 确诊断，首选的检查是","answer":"血淀粉酶"},{"id":"c02-q030","chapterIndex":2,"chapterTitle":"酶与酶促反应","localNumber":30,"number":30,"type":"recall","question":"在中国，急性胰腺炎最常见的诱发因素是","answer":"暴饮暴食"},{"id":"c02-q031","chapterIndex":2,"chapterTitle":"酶与酶促反应","localNumber":31,"number":31,"type":"recall","question":"关于酶活性中心的叙述，正确的是","answer":"含结合基团和催化基团"},{"id":"c02-q032","chapterIndex":2,"chapterTitle":"酶与酶促反应","localNumber":32,"number":32,"type":"recall","question":"有关酶Km 值的叙述正确的是Km 值","answer":"等于最大反应速度一半时的底物浓度取入成应述反一半的的底物浓度"},{"id":"c02-q033","chapterIndex":2,"chapterTitle":"酶与酶促反应","localNumber":33,"number":33,"type":"recall","question":"肝中较丰富的LDH 同工酶是","answer":"LDH5"},{"id":"c02-q034","chapterIndex":2,"chapterTitle":"酶与酶促反应","localNumber":34,"number":34,"type":"recall","question":"辅酶在酶促反应中的作用是","answer":"起运载体的作用"},{"id":"c02-q035","chapterIndex":2,"chapterTitle":"酶与酶促反应","localNumber":35,"number":35,"type":"recall","question":"下列不属于含有B 族维生素的辅酶的是","answer":"细胞色素C"},{"id":"c02-q036","chapterIndex":2,"chapterTitle":"酶与酶促反应","localNumber":36,"number":36,"type":"recall","question":"有机磷农药生产或使用过程中，导致人体中毒的主要吸收途径是","answer":"皮肤"},{"id":"c02-q037","chapterIndex":2,"chapterTitle":"酶与酶促反应","localNumber":37,"number":37,"type":"recall","question":"诊断急性胰腺炎最广泛应用的化验指标是","answer":"血清淀粉酶"},{"id":"c03-q001","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":1,"number":1,"type":"recall","question":"关于DNA双螺旋结构的叙述，错误的是","answer":"脱氧核糖和磷酸位于螺旋的内侧"},{"id":"c03-q002","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":2,"number":2,"type":"recall","question":"DNA的一级结构是","answer":"多核苷酸排列顺序"},{"id":"c03-q003","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":3,"number":3,"type":"recall","question":"DNA双螺旋结构中，每一螺旋的碱基对数目为10.5的结构是","answer":"B-DNA"},{"id":"c03-q004","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":4,"number":4,"type":"recall","question":"DNA碱基组成的规律是","answer":"[A]=[T]，[C]=[G]"},{"id":"c03-q005","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":5,"number":5,"type":"recall","question":"反密码子UAG识别的mRNA上的密码子是","answer":"CUA"},{"id":"c03-q006","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":6,"number":6,"type":"recall","question":"DNA变性的本质是","answer":"互补碱基之间氢键断裂"},{"id":"c03-q007","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":7,"number":7,"type":"recall","question":"下列关于DNA碱基组成的叙述正确的是","answer":"不同生物来源的DNA碱基组成不同"},{"id":"c03-q008","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":8,"number":8,"type":"recall","question":"tRNA分子上3’-端序列的功能是","answer":"提供-OH基与氨基酸结合"},{"id":"c03-q009","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":9,"number":9,"type":"recall","question":"长度大于200 nt的RNA分子是","answer":"lncRNA"},{"id":"c03-q010","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":10,"number":10,"type":"recall","question":"组成多聚核苷酸的骨架成分是","answer":"戊糖与磷酸"},{"id":"c03-q011","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":11,"number":11,"type":"recall","question":"组成核酸的基本结构单位是","answer":"单核苷酸"},{"id":"c03-q012","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":12,"number":12,"type":"recall","question":"核酸内，连接核苷酸的化学键是","answer":"磷酸二酯键"},{"id":"c03-q013","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":13,"number":13,"type":"recall","question":"DNA 和RNA 彻底水解后的产物","answer":"碱基不同，戊糖不同"},{"id":"c03-q014","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":14,"number":14,"type":"recall","question":"核酸分子中储存，传递遗传信息的关键部位是","answer":"碱基顺序"},{"id":"c03-q015","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":15,"number":15,"type":"recall","question":"下列不属于核苷酸衍生物的是","answer":"CoQ"},{"id":"c03-q016","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":16,"number":16,"type":"recall","question":"DNA 与RNA 分子的碱基组成不完全相同，其中DNA 所没有的碱基是","answer":"尿嘧啶"},{"id":"c03-q017","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":17,"number":17,"type":"recall","question":"含有高能磷酸键的核苷酸是","answer":"ATP"},{"id":"c03-q018","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":18,"number":18,"type":"recall","question":"下面哪一种碱基存在于mRNA 而不存在于DNA","answer":"U"},{"id":"c03-q019","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":19,"number":19,"type":"recall","question":"在形成嘌呤核苷酸时，嘌呤碱基与戊糖之间的连接是通过","answer":"糖苷键"},{"id":"c03-q020","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":20,"number":20,"type":"recall","question":"在核酸中占9%~10%并可用于计算核酸含量的元素为","answer":"P 元素"},{"id":"c03-q021","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":21,"number":21,"type":"recall","question":"DNA 主要存在于","answer":"细胞核"},{"id":"c03-q022","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":22,"number":22,"type":"recall","question":"DNA 中的嘌呤碱主要","answer":"腺嘌呤、鸟嘌呤"},{"id":"c03-q023","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":23,"number":23,"type":"recall","question":"DNA 中的嘧啶碱主要有","answer":"胞嘧啶、胸腺嘧啶"},{"id":"c03-q024","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":24,"number":24,"type":"recall","question":"多聚核苷酸有不对称的末端，分别是","answer":"5'-磷酸基团、3'-羟基"},{"id":"c03-q025","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":25,"number":25,"type":"recall","question":"DNA 携带生物遗传信息意味着","answer":"同一生物不同组织的DNA，其碱基组成相同"},{"id":"c03-q026","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":26,"number":26,"type":"recall","question":"核酸分子中储存、传递遗传信息的关键部分是","answer":"碱基序列"},{"id":"c03-q027","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":27,"number":27,"type":"recall","question":"加热时260nm 光吸收增加的单链分子是","answer":"RNA"},{"id":"c03-q028","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":28,"number":28,"type":"recall","question":"核苷酸之间的键是","answer":"磷酸二酯键"},{"id":"c03-q029","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":29,"number":29,"type":"recall","question":"对ATP 叙述不正确的是","answer":"体内的ATP 都是由氧化磷酸化作用产生的"},{"id":"c03-q030","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":30,"number":30,"type":"recall","question":"在DNA 双螺旋结构中，互补碱基配对规律是","answer":"G-C, T-A"},{"id":"c03-q031","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":31,"number":31,"type":"recall","question":"关于Waston-Crick 的DNA 结构的论述正确的是","answer":"双股链的走向是反向平行的"},{"id":"c03-q032","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":32,"number":32,"type":"recall","question":"原核生物DNA 的三级结构","answer":"超螺旋"},{"id":"c03-q033","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":33,"number":33,"type":"recall","question":"DNA 两链间的氢键正确的是","answer":"G-C 间为三个"},{"id":"c03-q034","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":34,"number":34,"type":"recall","question":"DNA 双螺旋结构特点是","answer":"碱基朝向螺旋内侧"},{"id":"c03-q035","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":35,"number":35,"type":"recall","question":"在DNA 双螺旋中，两链间碱基配对形成氢键，其配对关系是","answer":"T=A; C=G"},{"id":"c03-q036","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":36,"number":36,"type":"recall","question":"维持DNA 双链结构纵向稳定性的是","answer":"疏水堆积力"},{"id":"c03-q037","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":37,"number":37,"type":"recall","question":"某DNA 分子中腺嘌呤的含量为15%，则胞嘧啶的含量应为","answer":"35%"},{"id":"c03-q038","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":38,"number":38,"type":"recall","question":"DNATm 值较高是由于下列哪组核苷酸含量较高所致？","answer":"C+G"},{"id":"c03-q039","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":39,"number":39,"type":"recall","question":"组成核小体的蛋白是","answer":"H2A、H2B、H3、H4"},{"id":"c03-q040","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":40,"number":40,"type":"recall","question":"已知某双链DNA 的一条链中A=30%，G=24%，其互补链的碱基组成，正确的是","answer":"T 和C54%"},{"id":"c03-q041","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":41,"number":41,"type":"recall","question":"B-DNA 双螺旋结构模型的特点包括","answer":"反平行双链"},{"id":"c03-q042","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":42,"number":42,"type":"recall","question":"与5'CAGCT3'互补的DNA 序列是","answer":"5'AGCTG3'"},{"id":"c03-q043","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":43,"number":43,"type":"recall","question":"下列关于DNA 双螺旋结构的叙述，正确的是","answer":"磷酸、脱氧核糖构成螺旋的骨架"},{"id":"c03-q044","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":44,"number":44,"type":"recall","question":"关于DNA 双螺旋结构模型的叙述正确的是","answer":"A+G 与C+T 的比值为1"},{"id":"c03-q045","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":45,"number":45,"type":"recall","question":"属于真核生物染色质中DNA 的三级结构的描述是","answer":"DNA 的核小体结构"},{"id":"c03-q046","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":46,"number":46,"type":"recall","question":"下列关于DNA 双螺旋模型的叙述，错误的是","answer":"两条链的碱基配对为T=A,G=C"},{"id":"c03-q047","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":47,"number":47,"type":"recall","question":"真核mRNA5'端特征是","answer":"m7GpppN"},{"id":"c03-q048","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":48,"number":48,"type":"recall","question":"DNA 的二级结构特征是","answer":"双螺旋结构"},{"id":"c03-q049","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":49,"number":49,"type":"recall","question":"构成核小体的基本成分是","answer":"DNA 和组蛋白"},{"id":"c03-q050","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":50,"number":50,"type":"recall","question":"下列关于DNA 双螺旋模型叙述不正确的是","answer":"配对C 碱基对之间以共价键相连"},{"id":"c03-q051","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":51,"number":51,"type":"recall","question":"细胞内含量最稳定的成分是","answer":"DNA"},{"id":"c03-q052","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":52,"number":52,"type":"recall","question":"关于DNA 的G-四链结构，描述不正确的是","answer":"富含A 和T 的重复序列富含A 和工的重复序列"},{"id":"c03-q053","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":53,"number":53,"type":"recall","question":"一个DNA 分子，G 的含量为35%，那么A 的含量是","answer":"0.15"},{"id":"c03-q054","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":54,"number":54,"type":"recall","question":"有关DNA 结构的描述正确的是","answer":"碱基平面垂直于螺旋轴"},{"id":"c03-q055","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":55,"number":55,"type":"recall","question":"大部分真核细胞的mRNA 的3'末端都具有","answer":"多聚A"},{"id":"c03-q056","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":56,"number":56,"type":"recall","question":"t-RNA 连接氨基酸的部位是","answer":"3'-OH"},{"id":"c03-q057","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":57,"number":57,"type":"recall","question":"关于RNA，下列哪种说法是错误的","answer":"rRNA 主要存在于细胞核中"},{"id":"c03-q058","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":58,"number":58,"type":"recall","question":"tRNA 的氨基酸臂结构特点是","answer":"3'-端有CCA 结构"},{"id":"c03-q059","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":59,"number":59,"type":"recall","question":"tRNA 的3'端的序列为","answer":"-CCA"},{"id":"c03-q060","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":60,"number":60,"type":"recall","question":"tRNA 分子二级结构的特征是","answer":"有氨基酸臂、有反密码环和3'端－CCA"},{"id":"c03-q061","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":61,"number":61,"type":"recall","question":"稀有核苷酸存在于下列哪一类核酸中","answer":"rRNA"},{"id":"c03-q062","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":62,"number":62,"type":"recall","question":"天然核酶的底物是","answer":"RNA"},{"id":"c03-q063","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":63,"number":63,"type":"recall","question":"下列有关原核生物核糖体的描述不正确的是","answer":"其RNA 占总RNA 的50%"},{"id":"c03-q064","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":64,"number":64,"type":"recall","question":"胸腺嘧啶除了作为DNA 的主要组成成分外，还可能出现于","answer":"tRNA"},{"id":"c03-q065","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":65,"number":65,"type":"recall","question":"下面哪种分子含有反密码子","answer":"tRNA"},{"id":"c03-q066","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":66,"number":66,"type":"recall","question":"核糖体的组成成分","answer":"rRNA"},{"id":"c03-q067","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":67,"number":67,"type":"recall","question":"参与真核细胞hnRNA 的剪接","answer":"snRNA"},{"id":"c03-q068","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":68,"number":68,"type":"recall","question":"与反密码子IGC(5'-3)配对的密码子(5'-3)是","answer":"GCC"},{"id":"c03-q069","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":69,"number":69,"type":"recall","question":"tRNA 的二级结构为是","answer":"三叶草型"},{"id":"c03-q070","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":70,"number":70,"type":"recall","question":"真核生物含有hnRNA，它与mRNA 的主要差别是","answer":"含有内含子"},{"id":"c03-q071","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":71,"number":71,"type":"recall","question":"关于RNA 的叙述，错误的是","answer":"hnRNA 在细胞核内存在时间较长"},{"id":"c03-q072","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":72,"number":72,"type":"recall","question":"一般不存在于RNA 中的核苷酸是","answer":"TMP"},{"id":"c03-q073","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":73,"number":73,"type":"recall","question":"下列有关tRNA 分子的叙述，错误的是","answer":"3'末端在末端转移酶催化下加入CAA-OH"},{"id":"c03-q074","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":74,"number":74,"type":"recall","question":"反密码子位于","answer":"tRNA"},{"id":"c03-q075","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":75,"number":75,"type":"recall","question":"作为蛋白质生物合成模板的RNA 是","answer":"mRNA"},{"id":"c03-q076","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":76,"number":76,"type":"recall","question":"hnRNA 中一定含有","answer":"内含子"},{"id":"c03-q077","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":77,"number":77,"type":"recall","question":"下列关于rRNA 的叙述，正确的是","answer":"真核生物的核糖体中有28S、18S、5S、5.8S"},{"id":"c03-q078","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":78,"number":78,"type":"recall","question":"有关DNA 变性的论述何者是正确的","answer":"DNA 变性过程出现增色效应"},{"id":"c03-q079","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":79,"number":79,"type":"recall","question":"关于核酸的变性和复性以下描述正确的是","answer":"以上都正确"},{"id":"c03-q080","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":80,"number":80,"type":"recall","question":"关于核酸的理化特性以下描述正确的是","answer":"以上都正确"},{"id":"c03-q081","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":81,"number":81,"type":"recall","question":"DNA 变性时发生的变化是","answer":"链间氢链断裂，双螺旋结构破坏、增色效应"},{"id":"c03-q082","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":82,"number":82,"type":"recall","question":"溶液的离子强度对DNA 分子复性过程影响说法正确的是","answer":"浓度高的DNA 溶液比浓度低的DNA 溶液容易复性、通过人为地控制盐浓度可以调节复性的速率"},{"id":"c03-q083","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":83,"number":83,"type":"recall","question":"向DNA 溶液中加入盐，会发生的变化是","answer":"带正电荷的金属离子可中和DNA 的负电、带负电荷的金属离子可中和DNA 的正电、有乙醇存在时，DNA 即可从溶液中沉淀析出、有异丙醇存在时，DNA 即可从溶液中沉淀析出"},{"id":"c03-q084","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":84,"number":84,"type":"recall","question":"温度对DNA 分子复性过程影响表现说法正确的是","answer":"最适宜的复性温度约在Tm 值下25℃、温度高有利于增加DNA 分子间碰撞机会"},{"id":"c03-q085","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":85,"number":85,"type":"recall","question":"导致DNA 降解的影响因素包括","answer":"紫外线、DNA 酶"},{"id":"c03-q086","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":86,"number":86,"type":"recall","question":"DNA 分子电泳的描述正确的是","answer":"DNA 分子含有带负电荷的磷酸基团分子含有带页电荷的磷酸基团、DNA 分子含有带正电荷的含氮碱基、利用DNA 分子的带电性质，用凝胶技术可将分子量大小不同的DNA 分子分离、若电泳介质为变性凝胶，则DNA 电泳迁移率与其分子量对数成反比"},{"id":"c03-q087","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":87,"number":87,"type":"recall","question":"有关DNA 的变性哪条正确","answer":"变性后紫外吸收增加"},{"id":"c03-q088","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":88,"number":88,"type":"recall","question":"实验室最常用DNA 变性的方法是","answer":"加热"},{"id":"c03-q089","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":89,"number":89,"type":"recall","question":"根据OD260/OD280 比值可判断提取mRNA 的纯度，根据下列样品的 OD260/OD280 值判断，纯度","answer":"2"},{"id":"c03-q090","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":90,"number":90,"type":"recall","question":"核酸溶液的紫外吸收峰出现在波长","answer":"260nm"},{"id":"c03-q091","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":91,"number":91,"type":"recall","question":"DNA 分子中GC 含量越高，其Tm 值","answer":"Tm 值越高"},{"id":"c03-q092","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":92,"number":92,"type":"recall","question":"下列关于核酸电泳的叙述错误的是","answer":"不能分离寡核苷酸"},{"id":"c03-q093","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":93,"number":93,"type":"recall","question":"关于核酸分子杂交的描述，下列叙述错误的是","answer":"野生型DNA 与突变型DNA 所缺失部分的杂交"},{"id":"c03-q094","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":94,"number":94,"type":"recall","question":"下列有关DNA 复性的描述正确的是","answer":"又称为退火"},{"id":"c03-q095","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":95,"number":95,"type":"recall","question":"DNA 的Tm 值受多种因素的影响。下面关于对DNA 的Tm 值的描述，错误 的是","answer":"DNA 中A、T 含量多,则Tm 高"},{"id":"c03-q096","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":96,"number":96,"type":"recall","question":"热变性的DNA 分子，在下列哪种适当条件下可以复性","answer":"缓慢冷却"},{"id":"c03-q097","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":97,"number":97,"type":"recall","question":"Tm 值愈高的DNA 分子","answer":"G+C 含量愈高"},{"id":"c03-q098","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":98,"number":98,"type":"recall","question":"核酸变性后可发生哪种效应","answer":"增色效应"},{"id":"c03-q099","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":99,"number":99,"type":"recall","question":"DNA 变性时，会发生下列哪种变化","answer":"增色效应"},{"id":"c03-q100","chapterIndex":3,"chapterTitle":"核酸的结构与功能","localNumber":100,"number":100,"type":"recall","question":"将热变性的DNA 迅速冷却4℃以下，会发生下面哪种情况","answer":"不能复性"},{"id":"c04-q001","chapterIndex":4,"chapterTitle":"水和无机元素","localNumber":1,"number":1,"type":"recall","question":"严重缺碘地区可发生","answer":"克汀病"},{"id":"c04-q002","chapterIndex":4,"chapterTitle":"水和无机元素","localNumber":2,"number":2,"type":"recall","question":"下列食物中，铁的良好来源是","answer":"动物肝脏"},{"id":"c04-q003","chapterIndex":4,"chapterTitle":"水和无机元素","localNumber":3,"number":3,"type":"recall","question":"正常人体铁在消化道吸收的主要部位是","answer":"十二指肠"},{"id":"c04-q004","chapterIndex":4,"chapterTitle":"水和无机元素","localNumber":4,"number":4,"type":"recall","question":"下列属于贮存铁的是","answer":"含铁血黄素"},{"id":"c04-q005","chapterIndex":4,"chapterTitle":"水和无机元素","localNumber":5,"number":5,"type":"recall","question":"对铁的吸收有促进作用的是","answer":"维生素C"},{"id":"c04-q006","chapterIndex":4,"chapterTitle":"水和无机元素","localNumber":6,"number":6,"type":"recall","question":"营养性缺铁性贫血的病因是","answer":"未及时添加含铁辅食"},{"id":"c04-q007","chapterIndex":4,"chapterTitle":"水和无机元素","localNumber":7,"number":7,"type":"recall","question":"环境镉污染可致","answer":"痛痛病"},{"id":"c05-q001","chapterIndex":5,"chapterTitle":"维生素","localNumber":1,"number":1,"type":"recall","question":"构成脱氢酶辅酶的维生素是","answer":"维生素PP"},{"id":"c05-q002","chapterIndex":5,"chapterTitle":"维生素","localNumber":2,"number":2,"type":"recall","question":"维生素B12直接参与的反应是","answer":"N5-甲基四氢叶酸的转甲基"},{"id":"c05-q003","chapterIndex":5,"chapterTitle":"维生素","localNumber":3,"number":3,"type":"recall","question":"下列辅酶中，不参与递氢的是","answer":"FH4"},{"id":"c05-q004","chapterIndex":5,"chapterTitle":"维生素","localNumber":4,"number":4,"type":"recall","question":"下列哪个是一碳单位直接生成的","answer":"dTMP"},{"id":"c05-q005","chapterIndex":5,"chapterTitle":"维生素","localNumber":5,"number":5,"type":"recall","question":"维生素K缺乏时，不会出现的实验室检查结果是","answer":"FDP增加"},{"id":"c05-q006","chapterIndex":5,"chapterTitle":"维生素","localNumber":6,"number":6,"type":"recall","question":"维生素D缺乏性佝偻病不正确的预防措施是","answer":"早产儿2个月开始补充维生素D"},{"id":"c05-q007","chapterIndex":5,"chapterTitle":"维生素","localNumber":7,"number":7,"type":"recall","question":"不能为机体提供能量的营养素是","answer":"维生素类"},{"id":"c05-q008","chapterIndex":5,"chapterTitle":"维生素","localNumber":8,"number":8,"type":"recall","question":"1,25-二羟维生素D₃对钙、磷调节的效应是","answer":"升高血钙，升高血磷"},{"id":"c05-q009","chapterIndex":5,"chapterTitle":"维生素","localNumber":9,"number":9,"type":"recall","question":"下列维生素中，其衍生物参与形成丙酮酸脱氢酶复合体的是","answer":"泛酸"},{"id":"c05-q010","chapterIndex":5,"chapterTitle":"维生素","localNumber":10,"number":10,"type":"recall","question":"维生素D缺乏性佝偻病可靠的早期诊断指标是","answer":"血1,25-(OH)₂D₃降低"},{"id":"c05-q011","chapterIndex":5,"chapterTitle":"维生素","localNumber":11,"number":11,"type":"recall","question":"妊娠剧吐不能进食者，为预防Wernicke综合征应补充的维生素是","answer":"维生素B1"},{"id":"c05-q012","chapterIndex":5,"chapterTitle":"维生素","localNumber":12,"number":12,"type":"recall","question":"维生素D缺乏性佝偻病激期血生化的特点是","answer":"血清钙降低，血清磷降低，碱性磷酸酶增高"},{"id":"c05-q013","chapterIndex":5,"chapterTitle":"维生素","localNumber":13,"number":13,"type":"recall","question":"下列物质中，主要在回肠被吸收的是","answer":"维生素B12"},{"id":"c05-q014","chapterIndex":5,"chapterTitle":"维生素","localNumber":14,"number":14,"type":"recall","question":"FAD中所含的维生素是","answer":"维生素B₂"},{"id":"c05-q015","chapterIndex":5,"chapterTitle":"维生素","localNumber":15,"number":15,"type":"recall","question":"维生素D缺乏性佝偻病患儿最早出现的骨骼改变是","answer":"颅骨软化"},{"id":"c05-q016","chapterIndex":5,"chapterTitle":"维生素","localNumber":16,"number":16,"type":"recall","question":"维生素D缺乏性手足搐搦症发生惊厥是由于血清中","answer":"钙离子浓度降低"},{"id":"c05-q017","chapterIndex":5,"chapterTitle":"维生素","localNumber":17,"number":17,"type":"recall","question":"女，58岁。纳差、上腹部不适3年。胃镜检查示：胃黏膜变薄，皱襞稀疏。血红蛋白86g/L，MCV102fl。该患者应主要补充的维生素是","answer":"维生素B₁₂"},{"id":"c05-q018","chapterIndex":5,"chapterTitle":"维生素","localNumber":18,"number":18,"type":"recall","question":"下列凝血因子中，不属于维生素K依赖性的","answer":"Ⅷ"},{"id":"c05-q019","chapterIndex":5,"chapterTitle":"维生素","localNumber":19,"number":19,"type":"recall","question":"大肠内细菌利用简单物质合成的维生素是","answer":"B族维生素和K"},{"id":"c05-q020","chapterIndex":5,"chapterTitle":"维生素","localNumber":20,"number":20,"type":"recall","question":"巨幼红细胞性贫血患者用下列哪种药物","answer":"叶酸"},{"id":"c05-q021","chapterIndex":5,"chapterTitle":"维生素","localNumber":21,"number":21,"type":"recall","question":"营养性巨幼细胞性贫血的病因是","answer":"缺乏VitB₁₂"},{"id":"c05-q022","chapterIndex":5,"chapterTitle":"维生素","localNumber":22,"number":22,"type":"recall","question":"3~6个月婴儿维生素D缺乏性佝偻病激期骨骼改变最常见的表现为","answer":"颅骨软化"},{"id":"c05-q023","chapterIndex":5,"chapterTitle":"维生素","localNumber":23,"number":23,"type":"recall","question":"维生素D缺乏性佝偻病最早出现的骨骼改变是","answer":"颅骨软化"},{"id":"c06-q001","chapterIndex":6,"chapterTitle":"糖代谢","localNumber":1,"number":1,"type":"recall","question":"黎明现象的原因是","answer":"清晨胰岛素拮抗激素增多"},{"id":"c06-q002","chapterIndex":6,"chapterTitle":"糖代谢","localNumber":2,"number":2,"type":"recall","question":"葡萄糖跨肠上皮细胞刷状缘进入细胞的方式是","answer":"继发性主动转运"},{"id":"c06-q003","chapterIndex":6,"chapterTitle":"糖代谢","localNumber":3,"number":3,"type":"recall","question":"1型糖尿病的主要特点是","answer":"自身免疫介导的胰岛β细胞破坏"},{"id":"c06-q004","chapterIndex":6,"chapterTitle":"糖代谢","localNumber":4,"number":4,"type":"recall","question":"磷酸戊糖途径的主要产物之一是","answer":"NADPH"},{"id":"c06-q005","chapterIndex":6,"chapterTitle":"糖代谢","localNumber":5,"number":5,"type":"recall","question":"糖代谢中“巴斯德效应”的结果是","answer":"糖酵解受到抑制"},{"id":"c06-q006","chapterIndex":6,"chapterTitle":"糖代谢","localNumber":6,"number":6,"type":"recall","question":"体内提供NADPH的主要代谢途径是","answer":"磷酸戊糖途径"},{"id":"c06-q007","chapterIndex":6,"chapterTitle":"糖代谢","localNumber":7,"number":7,"type":"recall","question":"参与三羧酸循环的酶是","answer":"琥珀酰CoA合成酶"},{"id":"c06-q008","chapterIndex":6,"chapterTitle":"糖代谢","localNumber":8,"number":8,"type":"recall","question":"女性，72岁。6天前进食后出现腹泻，呈稀水样，每日7~8次，伴恶心、呕吐，当地医院给予输注葡萄糖等治疗后，感口干加重、尿量增多。1天来反应渐迟钝，淡漠，既往有脑梗死病史，曾有血糖增高史。查体BP 90/50 mmHg，嗜睡状，呼吸正常，即刻查血糖35.3mmol/L。该患者最可能的诊断是","answer":"高血糖高渗状态"},{"id":"c06-q009","chapterIndex":6,"chapterTitle":"糖代谢","localNumber":9,"number":9,"type":"recall","question":"在糖无氧酵解代谢调节中，磷酸果糖激酶-1最强的别构激活剂是","answer":"果糖-2,6-二磷酸"},{"id":"c06-q010","chapterIndex":6,"chapterTitle":"糖代谢","localNumber":10,"number":10,"type":"recall","question":"调节三羧酸循环的关键酶是","answer":"异柠檬酸脱氢酶"},{"id":"c06-q011","chapterIndex":6,"chapterTitle":"糖代谢","localNumber":11,"number":11,"type":"recall","question":"主要表现为餐前（午、晚）低血糖的疾病是","answer":"胰岛素瘤"},{"id":"c06-q012","chapterIndex":6,"chapterTitle":"糖代谢","localNumber":12,"number":12,"type":"recall","question":"女性，72岁。6天前进食后出现腹泻，呈稀水样，每日7~8次，伴恶心呕吐，当地医院给予输注葡萄糖等治疗后，感口干加重、尿量增多。1天来反应渐迟钝，淡漠，既往有脑梗死病史，曾有血糖增高史。查体BP 90/50 mmHg，嗜睡状，呼吸正常，即刻查血糖35.3mmol/L。下列的治疗措施中不恰当的是","answer":"开始可先大量输入低渗盐水"},{"id":"c06-q013","chapterIndex":6,"chapterTitle":"糖代谢","localNumber":13,"number":13,"type":"recall","question":"胰高血糖素促进糖异生的机制是","answer":"抑制6-磷酸果糖激酶-2的活性"},{"id":"c06-q014","chapterIndex":6,"chapterTitle":"糖代谢","localNumber":14,"number":14,"type":"recall","question":"女，48岁。近1个月来出现口渴。每日饮水量约2000ml。身高156cm，体重70kg。患者空腹血糖8.5mmol/L，餐后血糖14.8mmol/L。过去无糖尿病病史。治疗3个月后，空腹血糖5.5mmol/L，餐后血糖7.5mmol/L。治疗改为","answer":"二甲双胍"},{"id":"c06-q015","chapterIndex":6,"chapterTitle":"糖代谢","localNumber":15,"number":15,"type":"recall","question":"不参与三羧酸循环的化合物是","answer":"丙二酸"},{"id":"c06-q016","chapterIndex":6,"chapterTitle":"糖代谢","localNumber":16,"number":16,"type":"recall","question":"男，59岁。2型糖尿病12年。空腹血糖5.6mmol/L，餐后2小时血糖14.6mmol/L，糖化血红蛋白7.06%。3年前眼底检查可见微血管瘤和出血，近2月来视力明显减退，眼底检查可见新生血管和玻璃体出血。目前糖尿病视网膜病变已进展为","answer":"Ⅳ期"},{"id":"c06-q017","chapterIndex":6,"chapterTitle":"糖代谢","localNumber":17,"number":17,"type":"recall","question":"肠上皮细胞由肠腔吸收葡萄糖的过程属于","answer":"主动转运"},{"id":"c06-q018","chapterIndex":6,"chapterTitle":"糖代谢","localNumber":18,"number":18,"type":"recall","question":"直接参与糖原合成的核苷酸是","answer":"UTP"},{"id":"c06-q019","chapterIndex":6,"chapterTitle":"糖代谢","localNumber":19,"number":19,"type":"recall","question":"男，48岁，糖尿病12年，每日皮下注射胰岛素治疗，早餐前30单位，晚餐前24单位，每日进餐规律，主食量350g。近来查空腹血糖13.6~14.8mmol/L，餐后2小时血糖7.6~8.8mmol/L。关于空腹高血糖，确定原因最有意义的检查是","answer":"多次测定夜间血糖"},{"id":"c06-q020","chapterIndex":6,"chapterTitle":"糖代谢","localNumber":20,"number":20,"type":"recall","question":"进行底物水平磷酸化的反应是","answer":"琥珀酰CoA→琥珀酸"},{"id":"c06-q021","chapterIndex":6,"chapterTitle":"糖代谢","localNumber":21,"number":21,"type":"recall","question":"食用新鲜蚕豆发生溶血性黄疸患者缺陷的酶是","answer":"6-磷酸葡萄糖脱氢酶"},{"id":"c06-q022","chapterIndex":6,"chapterTitle":"糖代谢","localNumber":22,"number":22,"type":"recall","question":"重症糖尿病患者施行择期手术前，血糖和尿糖应控制在","answer":"血糖5.6~11.2mmol/L，尿糖（+~++）"},{"id":"c06-q023","chapterIndex":6,"chapterTitle":"糖代谢","localNumber":23,"number":23,"type":"recall","question":"属糖异生的酶是","answer":"葡萄糖-6-磷酸酶"},{"id":"c06-q024","chapterIndex":6,"chapterTitle":"糖代谢","localNumber":24,"number":24,"type":"recall","question":"下列物质中，能够在底物水平上生成GTP的是","answer":"琥珀酰CoA"},{"id":"c06-q025","chapterIndex":6,"chapterTitle":"糖代谢","localNumber":25,"number":25,"type":"recall","question":"抑制胰岛素分泌的因素是","answer":"交感神经兴奋"},{"id":"c06-q026","chapterIndex":6,"chapterTitle":"糖代谢","localNumber":26,"number":26,"type":"recall","question":"糖酵解途径中，（）反应产生丙酮酸，且反应需要Mg²+和K+作为辅因子","answer":"磷酸烯醇式丙酮酸→丙酮酸"},{"id":"c06-q027","chapterIndex":6,"chapterTitle":"糖代谢","localNumber":27,"number":27,"type":"recall","question":"糖酵解中，关于Mg²+的描述，正确的是","answer":"可结合底物磷酸基团，稳定酶-底物复合物，作为金属辅助因子"},{"id":"c06-q028","chapterIndex":6,"chapterTitle":"糖代谢","localNumber":28,"number":28,"type":"recall","question":"一分子葡萄糖经糖酵解，在无氧氧化条件下净生成（）分子ATP","answer":"2"},{"id":"c06-q029","chapterIndex":6,"chapterTitle":"糖代谢","localNumber":29,"number":29,"type":"recall","question":"糖酵解发生的亚细胞部位","answer":"细胞质基质"},{"id":"c06-q030","chapterIndex":6,"chapterTitle":"糖代谢","localNumber":30,"number":30,"type":"recall","question":"下列（）酶不属于糖酵解的关键酶","answer":"磷酸甘油酸变位酶"},{"id":"c06-q031","chapterIndex":6,"chapterTitle":"糖代谢","localNumber":31,"number":31,"type":"recall","question":"三羧酸循环中哪种物质不是四碳化合物","answer":"柠檬酸"},{"id":"c06-q032","chapterIndex":6,"chapterTitle":"糖代谢","localNumber":32,"number":32,"type":"recall","question":"柠檬酸循环进行的亚细胞部位是","answer":"线粒体"},{"id":"c06-q033","chapterIndex":6,"chapterTitle":"糖代谢","localNumber":33,"number":33,"type":"recall","question":"关于柠檬酸循环的叙述，错误的是","answer":"每次循环产生4 分子NADPH+H+"},{"id":"c06-q034","chapterIndex":6,"chapterTitle":"糖代谢","localNumber":34,"number":34,"type":"recall","question":"丙酮酸氧化脱羧反应的辅助因子包括","answer":"FAD、CoA-SH、NAD+、TPP、硫辛酸"},{"id":"c06-q035","chapterIndex":6,"chapterTitle":"糖代谢","localNumber":35,"number":35,"type":"recall","question":"下列化合物中参与三羧酸循环的有","answer":"乙酰辅酶-A、草酰乙酸、柠檬酸、异柠檬酸"},{"id":"c06-q036","chapterIndex":6,"chapterTitle":"糖代谢","localNumber":36,"number":36,"type":"recall","question":"糖有氧氧化中进行氧化(脱氢)反应的步骤是","answer":"异柠檬酸→α一酮戊二酸、a 一酮戊二酸→琥珀酰CoA、琥珀酸→延胡索酸、丙酮酸→乙酰CoA、苹果酸一草酰乙酸"},{"id":"c06-q037","chapterIndex":6,"chapterTitle":"糖代谢","localNumber":37,"number":37,"type":"recall","question":"在三羧酸循环和有关的呼吸链中，生成ATP 最多的阶段是","answer":"α-酮戊二酸-琥珀酸"},{"id":"c06-q038","chapterIndex":6,"chapterTitle":"糖代谢","localNumber":38,"number":38,"type":"recall","question":"组成丙酮酸脱氢酶复合体的酶有","answer":"二氢硫辛酸脱氢酶"},{"id":"c06-q039","chapterIndex":6,"chapterTitle":"糖代谢","localNumber":39,"number":39,"type":"recall","question":"缺乏下列何种营养成分可造成体内丙酮酸积累","answer":"硫胺素"},{"id":"c06-q040","chapterIndex":6,"chapterTitle":"糖代谢","localNumber":40,"number":40,"type":"recall","question":"以焦磷酸硫胺素的形式参与糖代谢过程中α-酮酸氧化脱羧反应的维生素是","answer":"维生素B1"},{"id":"c06-q041","chapterIndex":6,"chapterTitle":"糖代谢","localNumber":41,"number":41,"type":"recall","question":"下列辅酶或辅基中哪一种含有硫胺素","answer":"TPP"},{"id":"c06-q042","chapterIndex":6,"chapterTitle":"糖代谢","localNumber":42,"number":42,"type":"recall","question":"下述哪个化合物中含有高能磷酸键","answer":"1,3-二磷酸甘油酸"},{"id":"c06-q043","chapterIndex":6,"chapterTitle":"糖代谢","localNumber":43,"number":43,"type":"recall","question":"维生素B1 在体内活性形式是","answer":"TPP"},{"id":"c06-q044","chapterIndex":6,"chapterTitle":"糖代谢","localNumber":44,"number":44,"type":"recall","question":"三羧酸循环所需草酰乙酸通常主要来自于","answer":"糖代谢丙酮酸羧化"},{"id":"c06-q045","chapterIndex":6,"chapterTitle":"糖代谢","localNumber":45,"number":45,"type":"recall","question":"在葡萄糖的有氧氧化中有一些脱氢酶系参加，它们是","answer":"丙酮酸脱氢酶、α-酮戊二酸脱氢酶"},{"id":"c07-q001","chapterIndex":7,"chapterTitle":"脂质代谢","localNumber":1,"number":1,"type":"recall","question":"对出血坏死型胰腺炎最具诊断价值的是","answer":"血钙降低"},{"id":"c07-q002","chapterIndex":7,"chapterTitle":"脂质代谢","localNumber":2,"number":2,"type":"recall","question":"产物是酮体的酶是","answer":"HMG-CoA裂解酶"},{"id":"c07-q003","chapterIndex":7,"chapterTitle":"脂质代谢","localNumber":3,"number":3,"type":"recall","question":"HMG-CoA还原酶抑制剂药理作用为","answer":"阻断HMG-CoA转化为甲羟戊酸"},{"id":"c07-q004","chapterIndex":7,"chapterTitle":"脂质代谢","localNumber":4,"number":4,"type":"recall","question":"合成脂肪酸的关键酶是","answer":"乙酰CoA羧化酶"},{"id":"c07-q005","chapterIndex":7,"chapterTitle":"脂质代谢","localNumber":5,"number":5,"type":"recall","question":"下列关于脂肪氧化分解过程的叙述，错误的是","answer":"含16个碳原子的软脂酸经过8次β氧化"},{"id":"c07-q006","chapterIndex":7,"chapterTitle":"脂质代谢","localNumber":6,"number":6,"type":"recall","question":"导致糖尿病酮症的主要脂质代谢紊乱是","answer":"乙酰乙酸和β-羟丁酸合成增加"},{"id":"c07-q007","chapterIndex":7,"chapterTitle":"脂质代谢","localNumber":7,"number":7,"type":"recall","question":"属于必需脂肪酸的是","answer":"亚油酸、亚麻酸、花生四烯酸"},{"id":"c07-q008","chapterIndex":7,"chapterTitle":"脂质代谢","localNumber":8,"number":8,"type":"recall","question":"具有抗动脉粥样硬化作用的脂类是","answer":"HDL"},{"id":"c07-q009","chapterIndex":7,"chapterTitle":"脂质代谢","localNumber":9,"number":9,"type":"recall","question":"脂肪酸β-氧化途径的限速酶是","answer":"肉碱脂酰转移酶Ⅰ"},{"id":"c07-q010","chapterIndex":7,"chapterTitle":"脂质代谢","localNumber":10,"number":10,"type":"recall","question":"生成酮体的中间反应是","answer":"乙酰CoA缩合"},{"id":"c07-q011","chapterIndex":7,"chapterTitle":"脂质代谢","localNumber":11,"number":11,"type":"recall","question":"脂肪酸β-氧化的限速酶是","answer":"肉碱脂酰转移酶Ⅰ"},{"id":"c07-q012","chapterIndex":7,"chapterTitle":"脂质代谢","localNumber":12,"number":12,"type":"recall","question":"将肝外组织细胞的胆固醇转运到肝脏的脂蛋白是","answer":"HDL"},{"id":"c07-q013","chapterIndex":7,"chapterTitle":"脂质代谢","localNumber":13,"number":13,"type":"recall","question":"下列关于肠吸收脂肪的叙述，正确的是","answer":"长链脂肪酸须在上皮细胞内重新合成三酰甘油"},{"id":"c07-q014","chapterIndex":7,"chapterTitle":"脂质代谢","localNumber":14,"number":14,"type":"recall","question":"体内脂肪大量动员时，肝内乙酰CoA主要生成的物质是","answer":"酮体"},{"id":"c07-q015","chapterIndex":7,"chapterTitle":"脂质代谢","localNumber":15,"number":15,"type":"recall","question":"下列磷脂中，合成代谢过程需进行甲基化的是","answer":"磷脂酰胆碱"},{"id":"c07-q016","chapterIndex":7,"chapterTitle":"脂质代谢","localNumber":16,"number":16,"type":"recall","question":"胆固醇在体内的主要代谢去路是","answer":"合成初级胆汁酸"},{"id":"c07-q017","chapterIndex":7,"chapterTitle":"脂质代谢","localNumber":17,"number":17,"type":"recall","question":"血脂是指血浆中所含脂类的统称，包括（）①甘油三酯；②磷脂；③胆固醇酯；④胆固 醇；⑤游离脂酸","answer":"①②③④⑤"},{"id":"c07-q018","chapterIndex":7,"chapterTitle":"脂质代谢","localNumber":18,"number":18,"type":"recall","question":"关于载脂蛋白功能的叙述，正确的是","answer":"参与脂蛋白受体识别、稳定脂蛋白结构、apo Al 可激活LCAT、apo Cll 可激活LPL"},{"id":"c07-q019","chapterIndex":7,"chapterTitle":"脂质代谢","localNumber":19,"number":19,"type":"recall","question":"参与HDL 受体识别的载脂蛋白为","answer":"apoAl"},{"id":"c07-q020","chapterIndex":7,"chapterTitle":"脂质代谢","localNumber":20,"number":20,"type":"recall","question":"HDL 的生理功能是","answer":"参与胆固醇的逆向转运"},{"id":"c07-q021","chapterIndex":7,"chapterTitle":"脂质代谢","localNumber":21,"number":21,"type":"recall","question":"空腹血脂通常指餐后（）小时的血浆脂质含量","answer":"12～14 小时"},{"id":"c07-q022","chapterIndex":7,"chapterTitle":"脂质代谢","localNumber":22,"number":22,"type":"recall","question":"高血脂症的饮食原则是“四低一高”，即","answer":"低热量、低脂肪、低胆固醇、低糖、高纤维膳食"},{"id":"c07-q023","chapterIndex":7,"chapterTitle":"脂质代谢","localNumber":23,"number":23,"type":"recall","question":"有关血脂的叙述正确的是","answer":"主要以脂蛋白形式存在"},{"id":"c07-q024","chapterIndex":7,"chapterTitle":"脂质代谢","localNumber":24,"number":24,"type":"recall","question":"用电泳法或超速离心法可将血浆脂蛋白分为四类，它们包括","answer":"CM+β-脂蛋白+前β-脂蛋白+HDL"},{"id":"c07-q025","chapterIndex":7,"chapterTitle":"脂质代谢","localNumber":25,"number":25,"type":"recall","question":"血浆脂蛋白琼脂糖凝胶电泳从负极到正极的电泳图谱顺序是","answer":"CM→β-脂蛋白→前β-脂蛋白→α-脂蛋白"},{"id":"c07-q026","chapterIndex":7,"chapterTitle":"脂质代谢","localNumber":26,"number":26,"type":"recall","question":"下列物质中不属于血脂的是","answer":"甘油"},{"id":"c07-q027","chapterIndex":7,"chapterTitle":"脂质代谢","localNumber":27,"number":27,"type":"recall","question":"含胆固醇及胆固醇酯最多的血浆脂蛋白是","answer":"低密度脂蛋白"},{"id":"c07-q028","chapterIndex":7,"chapterTitle":"脂质代谢","localNumber":28,"number":28,"type":"recall","question":"LDL 的主要作用是","answer":"转运肝合成的内源性胆固醇"},{"id":"c07-q029","chapterIndex":7,"chapterTitle":"脂质代谢","localNumber":29,"number":29,"type":"recall","question":"血浆脂蛋白按密度由大到小的正确顺序是","answer":"HDL、LDL、VLDL、CM"},{"id":"c07-q030","chapterIndex":7,"chapterTitle":"脂质代谢","localNumber":30,"number":30,"type":"recall","question":"血浆中各类型脂蛋白的组成特点是","answer":"LDL 中胆固醇的百分比最高、HDL 中蛋白质最多，TG 最少"},{"id":"c07-q031","chapterIndex":7,"chapterTitle":"脂质代谢","localNumber":31,"number":31,"type":"recall","question":"CM 的主要作用是","answer":"运输外源性甘油三酯及胆固醇酯"},{"id":"c07-q032","chapterIndex":7,"chapterTitle":"脂质代谢","localNumber":32,"number":32,"type":"recall","question":"胆固醇含量最低的脂蛋白是","answer":"CM"},{"id":"c07-q033","chapterIndex":7,"chapterTitle":"脂质代谢","localNumber":33,"number":33,"type":"recall","question":"血浆中胆固醇酯合成所需的酶为","answer":"LCAT"},{"id":"c07-q034","chapterIndex":7,"chapterTitle":"脂质代谢","localNumber":34,"number":34,"type":"recall","question":"下列关于各种血浆脂蛋白的作用，描述正确的是","answer":"LDL 是运输ch 的主要形式"},{"id":"c07-q035","chapterIndex":7,"chapterTitle":"脂质代谢","localNumber":35,"number":35,"type":"recall","question":"主要转运甘油三酯的血浆脂蛋白是","answer":"CM、VLDL"},{"id":"c07-q036","chapterIndex":7,"chapterTitle":"脂质代谢","localNumber":36,"number":36,"type":"recall","question":"下列物质中哪个不是血浆脂蛋白的组成成分","answer":"脑苷脂"},{"id":"c07-q037","chapterIndex":7,"chapterTitle":"脂质代谢","localNumber":37,"number":37,"type":"recall","question":"CM 的代谢中需要","answer":"LPL+ApoCll"},{"id":"c07-q038","chapterIndex":7,"chapterTitle":"脂质代谢","localNumber":38,"number":38,"type":"recall","question":"参与LCAT 催化的酶促反应的物质有","answer":"胆固醇、apoAl、卵磷脂"},{"id":"c07-q039","chapterIndex":7,"chapterTitle":"脂质代谢","localNumber":39,"number":39,"type":"recall","question":"下列磷脂中含有胆碱的磷脂是","answer":"卵磷脂、神经鞘磷脂"},{"id":"c08-q001","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":1,"number":1,"type":"recall","question":"不存在于人体蛋白质分子中的氨基酸是","answer":"鸟氨酸"},{"id":"c08-q002","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":2,"number":2,"type":"recall","question":"鸟氨酸循环启动的限速酶是","answer":"氨基甲酰磷酸合成酶Ⅰ"},{"id":"c08-q003","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":3,"number":3,"type":"recall","question":"对肠黏膜细胞有营养作用的药物是","answer":"谷氨酰胺"},{"id":"c08-q004","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":4,"number":4,"type":"recall","question":"参与血氨转运的代谢途径是","answer":"丙氨酸-葡萄糖循环"},{"id":"c08-q005","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":5,"number":5,"type":"recall","question":"鸟氨酸循环启动后的限速酶是","answer":"精氨酸代琥珀酸合成酶"},{"id":"c08-q006","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":6,"number":6,"type":"recall","question":"可转变为黑色素的物质是","answer":"酪氨酸"},{"id":"c08-q007","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":7,"number":7,"type":"recall","question":"下列氨基酸中能转化生成儿茶酚胺的是","answer":"酪氨酸"},{"id":"c08-q008","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":8,"number":8,"type":"recall","question":"男性，45岁。发现肝硬化已5年。3天前与朋友聚餐时出现呕血，鲜红色，量约1000ml。患者出现头晕心慌出冷汗等。经输血补液和应用止血药物治疗后病情好转，血压和心率恢复正常。1天前起出现睡眠障碍，并出现幻听和言语不清。化验检查示：血氨130μg/dl，血糖5.6mmol/L，尿素氮7.2mmol/L。患者近一天出现的情况最可能的诊断是","answer":"肝性脑病"},{"id":"c08-q009","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":9,"number":9,"type":"recall","question":"下列氨基酸在体内可以转化为γ-氨基丁酸（GABA）的是","answer":"谷氨酸"},{"id":"c08-q010","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":10,"number":10,"type":"recall","question":"帕金森病的主要原因是","answer":"中脑黑质多巴胺能系统受损"},{"id":"c08-q011","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":11,"number":11,"type":"recall","question":"食物蛋白质的生物学价值最高的是","answer":"鸡蛋"},{"id":"c08-q012","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":12,"number":12,"type":"recall","question":"补充酪氨酸可“节省”体内的","answer":"苯丙氨酸"},{"id":"c08-q013","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":13,"number":13,"type":"recall","question":"食物蛋白质营养价值指的是","answer":"蛋白质在体内的利用率"},{"id":"c08-q014","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":14,"number":14,"type":"recall","question":"可以直接转变为谷氨酸的物质是","answer":"α-酮戊二酸"},{"id":"c08-q015","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":15,"number":15,"type":"recall","question":"AGA是尿素合成限速酶的激活剂。可通过促进AGA合成而加快尿素合成的氨基酸是","answer":"精氨酸"},{"id":"c08-q016","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":16,"number":16,"type":"recall","question":"能引起气道平滑肌舒张的化学因素是","answer":"去甲肾上腺素"},{"id":"c08-q017","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":17,"number":17,"type":"recall","question":"肝性脑病注射支链氨基酸的主要作用是","answer":"纠正氨基酸不平衡"},{"id":"c08-q018","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":18,"number":18,"type":"recall","question":"肌肉中氨基酸脱氨基作用的主要方式是","answer":"嘌呤核苷酸循环"},{"id":"c08-q019","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":19,"number":19,"type":"recall","question":"直接参与嘌呤、嘧啶和尿素合成的氨基酸是","answer":"天冬氨酸"},{"id":"c08-q020","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":20,"number":20,"type":"recall","question":"消耗性疾病恢复期的病人氮平衡为","answer":"摄入氮>排出氮"},{"id":"c08-q021","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":21,"number":21,"type":"recall","question":"必需氨基酸中含硫的是","answer":"甲硫氨酸"},{"id":"c08-q022","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":22,"number":22,"type":"recall","question":"有关蛋白质消化产物吸收的错误叙述是","answer":"吸收需要葡萄糖"},{"id":"c08-q023","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":23,"number":23,"type":"recall","question":"有关氮平衡的正确叙述是","answer":"每日摄入的氮量少于排出的氮量，为负氮平衡"},{"id":"c08-q024","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":24,"number":24,"type":"recall","question":"胰液中蛋白质的主要消化产物是","answer":"寡肽"},{"id":"c08-q025","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":25,"number":25,"type":"recall","question":"组氨酸被小肠吸收需要通过一种载体的转运，它是","answer":"碱性氨基酸载体"},{"id":"c08-q026","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":26,"number":26,"type":"recall","question":"关于腐败作用叙述错误的是","answer":"肠肝循环产物的生物转化作用"},{"id":"c08-q027","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":27,"number":27,"type":"recall","question":"在肠黏膜细胞中起作用的是","answer":"二肽酶"},{"id":"c08-q028","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":28,"number":28,"type":"recall","question":"最适pH 是1.5~2.5 的酶是","answer":"胃蛋白酶"},{"id":"c08-q029","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":29,"number":29,"type":"recall","question":"营养摄入充足的婴儿、孕妇、恢复期病人,常保持","answer":"氮的正平衡"},{"id":"c08-q030","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":30,"number":30,"type":"recall","question":"蛋白质生理价值的高低取决于","answer":"必需氨基酸的种类、数量及比例"},{"id":"c08-q031","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":31,"number":31,"type":"recall","question":"胰蛋白酶对下列哪种酶原没有作用","answer":"胃蛋白酶原"},{"id":"c08-q032","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":32,"number":32,"type":"recall","question":"以下属于必需氨基酸的是","answer":"苏、赖、苯丙、甲硫、异亮、苯丙、甲硫、色、、色、亮、异亮"},{"id":"c08-q033","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":33,"number":33,"type":"recall","question":"不参与氨基酸吸收的是","answer":"K+"},{"id":"c08-q034","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":34,"number":34,"type":"recall","question":"下列各组酶中，能完成消化蛋白质为氨基酸的最好组合是","answer":"胰蛋白酶+糜蛋白酶+羧基肽酶+胃蛋白酶+二肽酶"},{"id":"c08-q035","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":35,"number":35,"type":"recall","question":"食物蛋白质消化的本质是破坏了蛋白质的","answer":"肽键"},{"id":"c08-q036","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":36,"number":36,"type":"recall","question":"血氨升高的主要原因是","answer":"肝功能障碍"},{"id":"c08-q037","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":37,"number":37,"type":"recall","question":"切除犬的哪一种器官可使其血中的尿素水平显著增高","answer":"肾脏"},{"id":"c08-q038","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":38,"number":38,"type":"recall","question":"尿素中两个氨基来源于","answer":"氨基甲酰磷酸和天冬氨酸"},{"id":"c08-q039","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":39,"number":39,"type":"recall","question":"肝功能严重障碍时发生肝性脑病的原因是","answer":"尿素合成下降，血氨升高"},{"id":"c08-q040","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":40,"number":40,"type":"recall","question":"仅在肝脏中合成的物质有","answer":"尿素、酮体"},{"id":"c08-q041","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":41,"number":41,"type":"recall","question":"高氨血症导致脑功能障碍的生化机理是血氨增高可","answer":"大量消耗脑内的α-酮戊二酸"},{"id":"c08-q042","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":42,"number":42,"type":"recall","question":"关于氨基甲酰磷酸叙述错误的是","answer":"谷氨酰胺提供氮源"},{"id":"c08-q043","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":43,"number":43,"type":"recall","question":"哺乳类动物体内氨的主要代谢去路","answer":"合成尿素"},{"id":"c08-q044","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":44,"number":44,"type":"recall","question":"临床上对高血氨病人作结肠透析时常用","answer":"弱酸性透析液"},{"id":"c08-q045","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":45,"number":45,"type":"recall","question":"在尿素合成中下列哪一种反应需要ATP","answer":"瓜氨酸+天冬氨酸→精氨酸代琥珀酸"},{"id":"c08-q046","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":46,"number":46,"type":"recall","question":"关于肠道吸收氨的叙述正确的是","answer":"氨基酸在肠道细菌作用下产生的氨、pH 偏碱有利于氨的吸收、尿素在肠菌脲素酶作用下产生的氨"},{"id":"c08-q047","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":47,"number":47,"type":"recall","question":"临床上对肝硬化伴有高血氨患者禁用肥皂液灌肠，这是因为其","answer":"肠道pH 值升高,促进氨的吸收"},{"id":"c08-q048","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":48,"number":48,"type":"recall","question":"氨基酸彻底分解的产物是","answer":"二氧化碳、水、尿素"},{"id":"c08-q049","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":49,"number":49,"type":"recall","question":"肌肉中的游离氨通过下列哪种途径运到肝脏","answer":"丙氨酸-葡萄糖循环"},{"id":"c08-q050","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":50,"number":50,"type":"recall","question":"下列哪一种物质是体内氨的储存及运输形式","answer":"谷氨酰胺"},{"id":"c08-q051","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":51,"number":51,"type":"recall","question":"氨中毒引起肝性脑病的机理可能是","answer":"氨对脑功能的损害"},{"id":"c08-q052","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":52,"number":52,"type":"recall","question":"下列哪种物质是氨基甲酰磷酸合成酶I 的变构激活剂","answer":"N-乙酰谷氨酸口安酸"},{"id":"c08-q053","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":53,"number":53,"type":"recall","question":"尿素循环中既是起点又是终点的物质是","answer":"鸟氨酸"},{"id":"c08-q054","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":54,"number":54,"type":"recall","question":"丙氨酸-葡萄糖循环的作用除转运氨外，尚可引起","answer":"促进氨基酸转变成糖"},{"id":"c08-q055","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":55,"number":55,"type":"recall","question":"氨中毒时，肝性脑病是由于脑细胞","answer":"三羧酸循环受阻"},{"id":"c08-q056","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":56,"number":56,"type":"recall","question":"应激状态下血中物质改变错误的是","answer":"尿素减少"},{"id":"c08-q057","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":57,"number":57,"type":"recall","question":"鸟氨酸循环中需要N-乙酰谷氨酸作为激活剂的酶是","answer":"氨基甲酰磷酸合成酶"},{"id":"c08-q058","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":58,"number":58,"type":"recall","question":"参与肌酸合成的物质有","answer":"甘氨酸和精氨酸"},{"id":"c08-q059","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":59,"number":59,"type":"recall","question":"v-氨基丁酸的缩写是","answer":"GABA"},{"id":"c08-q060","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":60,"number":60,"type":"recall","question":"能生成烟酸的氨基酸是","answer":"色氨酸"},{"id":"c08-q061","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":61,"number":61,"type":"recall","question":"S-腺苷甲硫氨酸的重要生理作用","answer":"甲基供体"},{"id":"c08-q062","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":62,"number":62,"type":"recall","question":"体内硫酸盐来自哪种氨基酸转变生成","answer":"半胱氨酸"},{"id":"c08-q063","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":63,"number":63,"type":"recall","question":"氨中毒的机理是","answer":"减少了脑组织α-酮戊二酸的数量"},{"id":"c08-q064","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":64,"number":64,"type":"recall","question":"体内一碳单位的载体是","answer":"四氢叶酸"},{"id":"c08-q065","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":65,"number":65,"type":"recall","question":"5-羟色胺是由哪个氨基酸转变生成","answer":"色氨酸"},{"id":"c08-q066","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":66,"number":66,"type":"recall","question":"苯丙酮尿症是先天性氨基酸代谢缺陷病，可能的原因是缺乏","answer":"苯丙氨酸羟化酶或二氢蝶啶还原酶"},{"id":"c08-q067","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":67,"number":67,"type":"recall","question":"患儿,7 岁，出生时未见异常，一周岁后发现有生长发育迟缓，随着年龄增 大，智力发育明显低于同龄人,生长的发霉样气味。诊断为苯丙酮尿症。以下说法错误的是","answer":"该疾病由酪氨酸酶缺乏或功能减退导致"},{"id":"c08-q068","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":68,"number":68,"type":"recall","question":"苯丙酮酸尿症的发生是由于","answer":"苯丙氨酸羟化酶缺陷"},{"id":"c08-q069","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":69,"number":69,"type":"recall","question":"哪种酶先天缺乏可产生尿黑酸尿症","answer":"尿黑酸氧化酶"},{"id":"c08-q070","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":70,"number":70,"type":"recall","question":"帕金森氏病(Parkinson's diseae)患者体内多巴胺生成减少，这是由于","answer":"酪氨酸代谢异常"},{"id":"c08-q071","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":71,"number":71,"type":"recall","question":"脱羧后产生腐胺的是","answer":"鸟氨酸"},{"id":"c08-q072","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":72,"number":72,"type":"recall","question":"可以调节细胞生长的是","answer":"多胺"},{"id":"c08-q073","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":73,"number":73,"type":"recall","question":"体内合成儿茶酚胺的限速酶是","answer":"酪氨酸羟化酶"},{"id":"c08-q074","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":74,"number":74,"type":"recall","question":"对PAPS 描述不正确的是","answer":"主要由色氨酸分解产生"},{"id":"c08-q075","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":75,"number":75,"type":"recall","question":"白化病是由于先天缺乏","answer":"酪氨酸酶"},{"id":"c08-q076","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":76,"number":76,"type":"recall","question":"癌组织中含量较高的胺基物质是","answer":"多胺"},{"id":"c08-q077","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":77,"number":77,"type":"recall","question":"下列哪种氨基酸代谢不能生成一碳单位","answer":"氨酸"},{"id":"c08-q078","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":78,"number":78,"type":"recall","question":"下列物质由半胱氨酸代谢生成的是","answer":"牛磺酸、PAPS"},{"id":"c08-q079","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":79,"number":79,"type":"recall","question":"牛磺酸的前体是","answer":"半胱氨酸"},{"id":"c08-q080","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":80,"number":80,"type":"recall","question":"黑色素是哪一种物质的聚合物","answer":"吲哚醌"},{"id":"c08-q081","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":81,"number":81,"type":"recall","question":"苯丙氨酸羟化酶的辅酶是","answer":"四氢生物蝶呤"},{"id":"c08-q082","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":82,"number":82,"type":"recall","question":"多巴胺、去甲肾上腺素和肾上腺素统称儿茶酚胺，合成儿茶酚胺的限速酶是","answer":"酪氨酸羟化酶"},{"id":"c08-q083","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":83,"number":83,"type":"recall","question":"下列哪一组氨基酸是支链氨基酸","answer":"亮氨酸、异亮氨酸、氨酸"},{"id":"c08-q084","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":84,"number":84,"type":"recall","question":"四氢叶酸主要为下列何种酶的辅酶成分","answer":"一碳单位转移酶"},{"id":"c08-q085","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":85,"number":85,"type":"recall","question":"同型半胱氨酸和N5-甲基四氢叶酸反应生成甲硫氨酸所必需的维生素","answer":"维生素B12"},{"id":"c08-q086","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":86,"number":86,"type":"recall","question":"脱羧作用是","answer":"多巴一—多巴胺"},{"id":"c08-q087","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":87,"number":87,"type":"recall","question":"L-谷氨酸脱氢酶的变构抑制剂是","answer":"GTP"},{"id":"c08-q088","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":88,"number":88,"type":"recall","question":"下列对谷氨酰胺生理作用的描述,哪项不正确","answer":"谷氨酰胺可促进必需氨基酸的合成"},{"id":"c08-q089","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":89,"number":89,"type":"recall","question":"α-酮酸转化生成非必需氨基酸由下列哪种酶催化","answer":"转氨酶"},{"id":"c08-q090","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":90,"number":90,"type":"recall","question":"不能与α-酮酸进行转氨基作用的氨基酸是","answer":"赖氨酸"},{"id":"c08-q091","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":91,"number":91,"type":"recall","question":"体内脱氨的方式主要有","answer":"转氨基作用、联合脱氨、氧化脱氨"},{"id":"c08-q092","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":92,"number":92,"type":"recall","question":"谷氨酸在谷氨酸脱氢酶作用下脱下的氢","answer":"进入呼吸链生成2.5 分子ATP"},{"id":"c08-q093","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":93,"number":93,"type":"recall","question":"丙氨酸与α-酮戊二酸经谷丙转氨酶和下述哪一种酶的连续作用才能产生游离 的氨","answer":"谷氨酸脱氢酶"},{"id":"c08-q094","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":94,"number":94,"type":"recall","question":"以下各种循环叙述正确的是","answer":"鸟氨酸循环是氨在肝内合成尿素的途径、丙氨酸-葡萄糖循环是肌肉组织氨的主要运输形式、嘌呤核苷酸循环是肌肉等组织氨基酸脱氨的主要途径、柠檬酸-丙酮酸循环促进了乙酰CoA 出线粒体合成脂肪酸"},{"id":"c08-q095","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":95,"number":95,"type":"recall","question":"下列哪种氨基酸不是生糖氨基酸","answer":"亮氨酸"},{"id":"c08-q096","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":96,"number":96,"type":"recall","question":"关于谷氨酸脱氢酶的叙述，不正确的是","answer":"需氧脱氢酶"},{"id":"c08-q097","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":97,"number":97,"type":"recall","question":"下列哪一种氨基酸是生酮兼生糖氨基酸","answer":"苯丙氨酸"},{"id":"c08-q098","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":98,"number":98,"type":"recall","question":"L-谷氨酸脱氢酶的辅酶含有的维生素","answer":"维生素B6"},{"id":"c08-q099","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":99,"number":99,"type":"recall","question":"经脱羧基后生成产物能使血管舒张的氨基酸是","answer":"组氨酸"},{"id":"c08-q100","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":100,"number":100,"type":"recall","question":"转氨基作用不是氨基酸脱氨基的主要方式，是因为","answer":"只是转氨基，没有游离氨产生"},{"id":"c08-q101","chapterIndex":8,"chapterTitle":"氨基酸代谢","localNumber":101,"number":101,"type":"recall","question":"动物体内氨基酸分解产生的α-氨基，其运输和储存的形式是","answer":"谷氨酰胺"},{"id":"c09-q001","chapterIndex":9,"chapterTitle":"生物氧化","localNumber":1,"number":1,"type":"recall","question":"生命活动中能量的直接供体是","answer":"三磷酸腺苷"},{"id":"c09-q002","chapterIndex":9,"chapterTitle":"生物氧化","localNumber":2,"number":2,"type":"recall","question":"在下列氧化呼吸链复合物中，Q循环存在的复合体是","answer":"复合体Ⅲ"},{"id":"c09-q003","chapterIndex":9,"chapterTitle":"生物氧化","localNumber":3,"number":3,"type":"recall","question":"在呼吸链中仅作为递电子体的是","answer":"Cyt C"},{"id":"c09-q004","chapterIndex":9,"chapterTitle":"生物氧化","localNumber":4,"number":4,"type":"recall","question":"食物中每克碳水化合物、脂肪和蛋白质可供给能量（kcal）分别为","answer":"4，9，4"},{"id":"c09-q005","chapterIndex":9,"chapterTitle":"生物氧化","localNumber":5,"number":5,"type":"recall","question":"在呼吸链中氧化磷酸化耦联位点是","answer":"复合体Ⅲ"},{"id":"c09-q006","chapterIndex":9,"chapterTitle":"生物氧化","localNumber":6,"number":6,"type":"recall","question":"体内细胞色素C直接参与的反应是","answer":"生物氧化"},{"id":"c09-q007","chapterIndex":9,"chapterTitle":"生物氧化","localNumber":7,"number":7,"type":"recall","question":"直接参与苹果酸-天冬氨酸穿梭的重要中间产物是","answer":"草酰乙酸"},{"id":"c09-q008","chapterIndex":9,"chapterTitle":"生物氧化","localNumber":8,"number":8,"type":"recall","question":"可抑制细胞氧化磷酸化速率的物质是","answer":"一氧化碳"},{"id":"c09-q009","chapterIndex":9,"chapterTitle":"生物氧化","localNumber":9,"number":9,"type":"recall","question":"在测量基础代谢率时，正确的做法是","answer":"受试者无精神紧张和肌肉活动"},{"id":"c09-q010","chapterIndex":9,"chapterTitle":"生物氧化","localNumber":10,"number":10,"type":"recall","question":"食物的氧热价是指","answer":"食物氧化消耗1升氧时所释放的能量"},{"id":"c09-q011","chapterIndex":9,"chapterTitle":"生物氧化","localNumber":11,"number":11,"type":"recall","question":"生物氧化的特点不包括","answer":"能量全部以热能形式释放"},{"id":"c09-q012","chapterIndex":9,"chapterTitle":"生物氧化","localNumber":12,"number":12,"type":"recall","question":"NADH 氧化呼吸链的组成部分不包括","answer":"FAD"},{"id":"c09-q013","chapterIndex":9,"chapterTitle":"生物氧化","localNumber":13,"number":13,"type":"recall","question":"生物氧化中产生CO2 的是","answer":"有机酸脱羧"},{"id":"c09-q014","chapterIndex":9,"chapterTitle":"生物氧化","localNumber":14,"number":14,"type":"recall","question":"真核生物呼吸链存在于","answer":"线粒体"},{"id":"c09-q015","chapterIndex":9,"chapterTitle":"生物氧化","localNumber":15,"number":15,"type":"recall","question":"呼吸链存在于","answer":"线粒体内膜"},{"id":"c09-q016","chapterIndex":9,"chapterTitle":"生物氧化","localNumber":16,"number":16,"type":"recall","question":"关于细胞色素的叙述，正确的是","answer":"都是递电子体"},{"id":"c09-q017","chapterIndex":9,"chapterTitle":"生物氧化","localNumber":17,"number":17,"type":"recall","question":"下列属于呼吸链中递氢体的是","answer":"黄素蛋白"},{"id":"c09-q018","chapterIndex":9,"chapterTitle":"生物氧化","localNumber":18,"number":18,"type":"recall","question":"呼吸链中属于脂溶性成分的是","answer":"辅酶Q"},{"id":"c09-q019","chapterIndex":9,"chapterTitle":"生物氧化","localNumber":19,"number":19,"type":"recall","question":"复合体I（NAD+）中直接参与递氢反应的组分是","answer":"烟酰胺"},{"id":"c09-q020","chapterIndex":9,"chapterTitle":"生物氧化","localNumber":20,"number":20,"type":"recall","question":"Q10 能转递氢是因为分子中含有","answer":"苯醌结构"},{"id":"c09-q021","chapterIndex":9,"chapterTitle":"生物氧化","localNumber":21,"number":21,"type":"recall","question":"能同时传递氢和电子的辅酶有","answer":"FAD、NAD+、CoQ"},{"id":"c09-q022","chapterIndex":9,"chapterTitle":"生物氧化","localNumber":22,"number":22,"type":"recall","question":"生物体内物质的氧化方式包括","answer":"脱氢、加氧、失电子"},{"id":"c09-q023","chapterIndex":9,"chapterTitle":"生物氧化","localNumber":23,"number":23,"type":"recall","question":"NAD+和NADP+中所含的维生素是","answer":"维生素PP"},{"id":"c09-q024","chapterIndex":9,"chapterTitle":"生物氧化","localNumber":24,"number":24,"type":"recall","question":"下列不属于线粒体呼吸链组分的是","answer":"NADP+"},{"id":"c09-q025","chapterIndex":9,"chapterTitle":"生物氧化","localNumber":25,"number":25,"type":"recall","question":"复合体I 烟酰胺在加氢反应时只能接受","answer":"1 个质子和2 个电子"},{"id":"c09-q026","chapterIndex":9,"chapterTitle":"生物氧化","localNumber":26,"number":26,"type":"recall","question":"核黄素异咯嗪环上负责传递氢原子的是","answer":"N-1 和N-10"},{"id":"c09-q027","chapterIndex":9,"chapterTitle":"生物氧化","localNumber":27,"number":27,"type":"recall","question":"调节氧化磷酸化的主要因素是","answer":"ADP/ATP"},{"id":"c09-q028","chapterIndex":9,"chapterTitle":"生物氧化","localNumber":28,"number":28,"type":"recall","question":"CO 与N-（氰化物）阻断呼吸链的环节在于","answer":"Cytaa3→02"},{"id":"c09-q029","chapterIndex":9,"chapterTitle":"生物氧化","localNumber":29,"number":29,"type":"recall","question":"影响氧化磷酸化的诸因素中，解偶联物质是","answer":"二硝基苯酚"},{"id":"c09-q030","chapterIndex":9,"chapterTitle":"生物氧化","localNumber":30,"number":30,"type":"recall","question":"电子传递链中氧化与磷酸化偶联的部位是","answer":"NADH→CoQ、CoQ→Cyt c、Cyt aa3→02"},{"id":"c09-q031","chapterIndex":9,"chapterTitle":"生物氧化","localNumber":31,"number":31,"type":"recall","question":"调节氧化磷酸化最主要的因素是","answer":"ADP/ATP"},{"id":"c09-q032","chapterIndex":9,"chapterTitle":"生物氧化","localNumber":32,"number":32,"type":"recall","question":"2,4-二硝基酚可以阻断下列哪一个生化过程而抑制细胞代谢","answer":"氧化磷酸化"},{"id":"c09-q033","chapterIndex":9,"chapterTitle":"生物氧化","localNumber":33,"number":33,"type":"recall","question":"CO 中毒可导致细胞呼吸停止，作用机制是","answer":"阻断Cyt aa3 与O2 之间的电子传递"},{"id":"c09-q034","chapterIndex":9,"chapterTitle":"生物氧化","localNumber":34,"number":34,"type":"recall","question":"CO、CN-对呼吸链的抑制点是","answer":"Cytaa3→O2"},{"id":"c09-q035","chapterIndex":9,"chapterTitle":"生物氧化","localNumber":35,"number":35,"type":"recall","question":"氰化物可与下列哪种物质结合而阻断呼吸链的电子传递","answer":"细胞色素aa3"},{"id":"c09-q036","chapterIndex":9,"chapterTitle":"生物氧化","localNumber":36,"number":36,"type":"recall","question":"在离体肝线粒体中加入二巯基丙醇，则细胞色素C1 处于","answer":"氧化状态"},{"id":"c09-q037","chapterIndex":9,"chapterTitle":"生物氧化","localNumber":37,"number":37,"type":"recall","question":"调节氧化磷酸化的重要激素是","answer":"甲状腺素"},{"id":"c09-q038","chapterIndex":9,"chapterTitle":"生物氧化","localNumber":38,"number":38,"type":"recall","question":"氰化物（CN-)中毒致死的主要原因是","answer":"与Cytaa3 中Fe3+结合使之不能激活O2"},{"id":"c09-q039","chapterIndex":9,"chapterTitle":"生物氧化","localNumber":39,"number":39,"type":"recall","question":"电子传递过程中的调节因素是","answer":"ATP/ADP"},{"id":"c09-q040","chapterIndex":9,"chapterTitle":"生物氧化","localNumber":40,"number":40,"type":"recall","question":"下列对二硝基苯酚的描述，正确的是","answer":"可破坏线粒体内外的H 梯度"},{"id":"c09-q041","chapterIndex":9,"chapterTitle":"生物氧化","localNumber":41,"number":41,"type":"recall","question":"解偶联剂可使","answer":"ATP 生成减少、细胞耗氧增加、P/O 比值降低"},{"id":"c09-q042","chapterIndex":9,"chapterTitle":"生物氧化","localNumber":42,"number":42,"type":"recall","question":"呼吸链抑制剂可使","answer":"电子传递过程中断、ATP 生成减少（原卷答案标注异常，据题意应为下列两项）"},{"id":"c09-q043","chapterIndex":9,"chapterTitle":"生物氧化","localNumber":43,"number":43,"type":"recall","question":"关于线粒体DNA(mtDNA)的叙述，错误的是","answer":"人mtDNA 只编码13 条多肽链"},{"id":"c09-q044","chapterIndex":9,"chapterTitle":"生物氧化","localNumber":44,"number":44,"type":"recall","question":"苹果酸-天冬氨酸穿梭体系中不含有","answer":"α-磷酸甘油"},{"id":"c09-q045","chapterIndex":9,"chapterTitle":"生物氧化","localNumber":45,"number":45,"type":"recall","question":"胞浆中代谢产生的NADH 转移至线粒体氧化的机制有","answer":"a-磷酸甘油穿梭、苹果酸-天冬氨酸穿梭"},{"id":"c10-q001","chapterIndex":10,"chapterTitle":"核苷酸代谢","localNumber":1,"number":1,"type":"recall","question":"参与嘌呤核苷酸从头合成途径的主要关键酶是","answer":"酰胺转移酶"},{"id":"c10-q002","chapterIndex":10,"chapterTitle":"核苷酸代谢","localNumber":2,"number":2,"type":"recall","question":"下列参与核苷酸合成的酶中，受5-氟尿嘧啶抑制的是","answer":"胸苷酸合酶"},{"id":"c10-q003","chapterIndex":10,"chapterTitle":"核苷酸代谢","localNumber":3,"number":3,"type":"recall","question":"嘧啶核苷酸合成的限速酶是","answer":"氨基甲酰磷酸合成酶Ⅱ"},{"id":"c10-q004","chapterIndex":10,"chapterTitle":"核苷酸代谢","localNumber":4,"number":4,"type":"recall","question":"男，51岁，近3年来出现关节炎症状和尿路结石，进食肉类食物时，病情加重。该患者发生的疾病涉及的代谢途径是","answer":"嘌呤核苷酸代谢"},{"id":"c10-q005","chapterIndex":10,"chapterTitle":"核苷酸代谢","localNumber":5,"number":5,"type":"recall","question":"嘌呤核苷酸补救合成途径的底物是","answer":"腺嘌呤"},{"id":"c10-q006","chapterIndex":10,"chapterTitle":"核苷酸代谢","localNumber":6,"number":6,"type":"recall","question":"可分解产生尿酸的物质是","answer":"鸟嘌呤"},{"id":"c10-q007","chapterIndex":10,"chapterTitle":"核苷酸代谢","localNumber":7,"number":7,"type":"recall","question":"患者，男，51岁。近3年来出现关节炎和尿路结石，进食肉类食物时，病情加重。该患者发生的疾病涉及的代谢途径是","answer":"嘌呤核苷酸代谢"},{"id":"c10-q008","chapterIndex":10,"chapterTitle":"核苷酸代谢","localNumber":8,"number":8,"type":"recall","question":"嘌呤核苷酸的分解代谢终产物","answer":"尿酸"},{"id":"c10-q009","chapterIndex":10,"chapterTitle":"核苷酸代谢","localNumber":9,"number":9,"type":"recall","question":"黄嘌呤能够","answer":"被氧化为尿酸、是黄嘌呤氧化酶的产物、是次黄嘌呤的氧化产物、是黄嘌呤氧化酶的底物"},{"id":"c10-q010","chapterIndex":10,"chapterTitle":"核苷酸代谢","localNumber":10,"number":10,"type":"recall","question":"嘌呤的合成可被（）抑制","answer":"氨基呤、氨甲噗呤(methotrexate)、6 巯基嘌呤"},{"id":"c10-q011","chapterIndex":10,"chapterTitle":"核苷酸代谢","localNumber":11,"number":11,"type":"recall","question":"在体内分解代谢产生尿酸的物质有","answer":"AMP、XMP、GMP、IMP"},{"id":"c10-q012","chapterIndex":10,"chapterTitle":"核苷酸代谢","localNumber":12,"number":12,"type":"recall","question":"关于黄嘌呤氧化酶的正常描述是","answer":"催化IMP 氧化、催化XMP 氧化、以FAD 为辅基、可被别嘌呤醇抑制"},{"id":"c10-q013","chapterIndex":10,"chapterTitle":"核苷酸代谢","localNumber":13,"number":13,"type":"recall","question":"UMP 分解的终产物是","answer":"β-丙氨酸"},{"id":"c10-q014","chapterIndex":10,"chapterTitle":"核苷酸代谢","localNumber":14,"number":14,"type":"recall","question":"CMP 分解的终产物是","answer":"β-丙氨酸"},{"id":"c10-q015","chapterIndex":10,"chapterTitle":"核苷酸代谢","localNumber":15,"number":15,"type":"recall","question":"合成嘌呤环的氨基酸为","answer":"甘氨酸、天冬氨酸、谷氨酰胺"},{"id":"c10-q016","chapterIndex":10,"chapterTitle":"核苷酸代谢","localNumber":16,"number":16,"type":"recall","question":"关于嘌呤核苷酸的从头合成，错误的是","answer":"所有的细胞都具有从头合成嘌呤核苷酸的能力"},{"id":"c10-q017","chapterIndex":10,"chapterTitle":"核苷酸代谢","localNumber":17,"number":17,"type":"recall","question":"与6-巯基嘌呤的作用无关的描述是","answer":"6-巯基嘌呤能够竞争性抑制二氢叶酸还原酶的活性"},{"id":"c10-q018","chapterIndex":10,"chapterTitle":"核苷酸代谢","localNumber":18,"number":18,"type":"recall","question":"不存在核酸分子中的碱基是","answer":"黄嘌呤"},{"id":"c10-q019","chapterIndex":10,"chapterTitle":"核苷酸代谢","localNumber":19,"number":19,"type":"recall","question":"甘氨酸参与的代谢过程有","answer":"嘌呤核苷酸的合成、血红素的合成、肌酸的合成"},{"id":"c10-q020","chapterIndex":10,"chapterTitle":"核苷酸代谢","localNumber":20,"number":20,"type":"recall","question":"关于嘌呤核苷酸的补救合成途径，描述错误的是","answer":"补救合成途径消耗能量很多"},{"id":"c10-q021","chapterIndex":10,"chapterTitle":"核苷酸代谢","localNumber":21,"number":21,"type":"recall","question":"嘌呤核苷酸从头合成的时候，首先合成的是","answer":"IMP"},{"id":"c10-q022","chapterIndex":10,"chapterTitle":"核苷酸代谢","localNumber":22,"number":22,"type":"recall","question":"6-巯基嘌呤核苷酸不抑制","answer":"IMP→AMP、PRPP 酰胺转移酶、嘌呤磷酸核糖转移酶"},{"id":"c10-q023","chapterIndex":10,"chapterTitle":"核苷酸代谢","localNumber":23,"number":23,"type":"recall","question":"氮杂丝氨酸作为核苷酸抗代谢物可阻断","answer":"IMP 的合成、UTP→CTP、XMP→GMP"},{"id":"c10-q024","chapterIndex":10,"chapterTitle":"核苷酸代谢","localNumber":24,"number":24,"type":"recall","question":"对嘌呤核苷酸相互转变的叙述正确的是","answer":"IMP 可以由AMP 脱氨基生成、IMP 可以由GMP 还原生成"},{"id":"c10-q025","chapterIndex":10,"chapterTitle":"核苷酸代谢","localNumber":25,"number":25,"type":"recall","question":"常用于治疗痛风症的药物是","answer":"别嘌呤醇"},{"id":"c10-q026","chapterIndex":10,"chapterTitle":"核苷酸代谢","localNumber":26,"number":26,"type":"recall","question":"嘌呤核苷酸补救合成途径的叙述正确的是","answer":"补救途径在脑、骨髓组织进行、核苷激酶直接催化核苷生成核苷酸、嘌呤碱和PRPP 经酶催化生成嘌呤核苷酸"},{"id":"c10-q027","chapterIndex":10,"chapterTitle":"核苷酸代谢","localNumber":27,"number":27,"type":"recall","question":"嘌呤核苷酸补救合成的底物分子有","answer":"腺苷、鸟嘌呤、腺嘌呤、次黄嘌呤"},{"id":"c10-q028","chapterIndex":10,"chapterTitle":"核苷酸代谢","localNumber":28,"number":28,"type":"recall","question":"体内进行嘌呤核苷酸从头合成最主要的组织是","answer":"肝"},{"id":"c10-q029","chapterIndex":10,"chapterTitle":"核苷酸代谢","localNumber":29,"number":29,"type":"recall","question":"HGPRT(次黄嘌呤鸟嘌呤磷酸核糖转移酶)参与的反应是","answer":"嘧啶核苷酸从头合成"},{"id":"c10-q030","chapterIndex":10,"chapterTitle":"核苷酸代谢","localNumber":30,"number":30,"type":"recall","question":"哺乳类动物体内直接催化尿酸生成的酶是","answer":"黄嘌呤氧化酶"},{"id":"c10-q031","chapterIndex":10,"chapterTitle":"核苷酸代谢","localNumber":31,"number":31,"type":"recall","question":"下列化合物中作为合成IMP 和UMP 的共同原料是","answer":"磷酸核糖"},{"id":"c10-q032","chapterIndex":10,"chapterTitle":"核苷酸代谢","localNumber":32,"number":32,"type":"recall","question":"最直接联系核苷酸合成与糖代谢的物质是","answer":"5-磷酸核糖"},{"id":"c10-q033","chapterIndex":10,"chapterTitle":"核苷酸代谢","localNumber":33,"number":33,"type":"recall","question":"下列关于嘌呤核苷酸从头合成的叙述，正确的是","answer":"合成过程中不会产生自由嘌呤碱"},{"id":"c10-q034","chapterIndex":10,"chapterTitle":"核苷酸代谢","localNumber":34,"number":34,"type":"recall","question":"以下不参与嘌呤核苷酸补救合成的酶是","answer":"胸苷激酶"},{"id":"c10-q035","chapterIndex":10,"chapterTitle":"核苷酸代谢","localNumber":35,"number":35,"type":"recall","question":"痛风症患者血中含量升高的物质是","answer":"尿酸"},{"id":"c10-q036","chapterIndex":10,"chapterTitle":"核苷酸代谢","localNumber":36,"number":36,"type":"recall","question":"关于嘌呤核苷酸的抗代谢物，描述错误的是","answer":"氨蝶呤与甲氨蝶呤等，结构与谷氨酰胺相类似"},{"id":"c10-q037","chapterIndex":10,"chapterTitle":"核苷酸代谢","localNumber":37,"number":37,"type":"recall","question":"体内主要进行嘌呤核苷酸分解代谢的组织是","answer":"肝、小肠及肾脏"},{"id":"c10-q038","chapterIndex":10,"chapterTitle":"核苷酸代谢","localNumber":38,"number":38,"type":"recall","question":"HGPRT","answer":"参与嘌呤核苷酸补救合成"},{"id":"c10-q039","chapterIndex":10,"chapterTitle":"核苷酸代谢","localNumber":39,"number":39,"type":"recall","question":"下列能作为嘌呤核苷酸抗代谢物的是","answer":"以上都是"},{"id":"c10-q040","chapterIndex":10,"chapterTitle":"核苷酸代谢","localNumber":40,"number":40,"type":"recall","question":"关于嘌呤代谢终产物尿酸的描述，以下错误的是","answer":"水溶性较好"},{"id":"c10-q041","chapterIndex":10,"chapterTitle":"核苷酸代谢","localNumber":41,"number":41,"type":"recall","question":"影响四氢叶酸合成的物质是","answer":"氨甲蝶呤"},{"id":"c10-q042","chapterIndex":10,"chapterTitle":"核苷酸代谢","localNumber":42,"number":42,"type":"recall","question":"嘧啶核苷酸合成的反馈抑制作用是由于","answer":"UMP 的变构效应、天冬氨酸氨基甲酰转移酶的调节作用、氨基甲酰磷酸合成酶I 的调节作用、CTP 的变构效应"},{"id":"c10-q043","chapterIndex":10,"chapterTitle":"核苷酸代谢","localNumber":43,"number":43,"type":"recall","question":"嘧啶核苷酸分解代谢的最终产物有","answer":"CO2、NH3、尿素、β-丙氨酸"},{"id":"c10-q044","chapterIndex":10,"chapterTitle":"核苷酸代谢","localNumber":44,"number":44,"type":"recall","question":"分解代谢能产生β-氨基酸的物质是","answer":"CMP、UMP"},{"id":"c10-q045","chapterIndex":10,"chapterTitle":"核苷酸代谢","localNumber":45,"number":45,"type":"recall","question":"在嘧啶核苷酸合成中受反馈抑制作用控制的酶是","answer":"天冬氨酸氨基甲酰转移酶、氨基甲酰磷酸合成酶I"},{"id":"c10-q046","chapterIndex":10,"chapterTitle":"核苷酸代谢","localNumber":46,"number":46,"type":"recall","question":"嘧啶环生物合成的关键物质是","answer":"氨基甲酰磷酸"},{"id":"c10-q047","chapterIndex":10,"chapterTitle":"核苷酸代谢","localNumber":47,"number":47,"type":"recall","question":"关于嘧啶核苷酸的分解代谢，错误的是","answer":"嘧啶碱的分解主要在骨髓进行"},{"id":"c10-q048","chapterIndex":10,"chapterTitle":"核苷酸代谢","localNumber":48,"number":48,"type":"recall","question":"嘧啶核苷酸补救合成的主要酶是","answer":"密啶磷酸核糖转移酶"},{"id":"c10-q049","chapterIndex":10,"chapterTitle":"核苷酸代谢","localNumber":49,"number":49,"type":"recall","question":"关于嘧啶核苷酸从头合成的过程，描述错误的是","answer":"氨基甲酰磷酸在线粒体中，与天冬氨酸化合生成氨基甲酰天冬氨酸"},{"id":"c10-q050","chapterIndex":10,"chapterTitle":"核苷酸代谢","localNumber":50,"number":50,"type":"recall","question":"嘧啶核苷酸合成部位主要在","answer":"肝脏"},{"id":"c10-q051","chapterIndex":10,"chapterTitle":"核苷酸代谢","localNumber":51,"number":51,"type":"recall","question":"5-氟尿嘧啶的抗癌作用机理是","answer":"抑制胸苷酸的合成"},{"id":"c10-q052","chapterIndex":10,"chapterTitle":"核苷酸代谢","localNumber":52,"number":52,"type":"recall","question":"嘌呤和嘧啶核苷酸在体内的分解代谢产物，不包括","answer":"H2O2"},{"id":"c10-q053","chapterIndex":10,"chapterTitle":"核苷酸代谢","localNumber":53,"number":53,"type":"recall","question":"在嘧啶核苷酸的从头合成中，不需要的物质是","answer":"Gly"},{"id":"c10-q054","chapterIndex":10,"chapterTitle":"核苷酸代谢","localNumber":54,"number":54,"type":"recall","question":"食物来源的嘌呤和嘧啶很少被机体利用的原因在于","answer":"核苷酸在体内无法分解"},{"id":"c10-q055","chapterIndex":10,"chapterTitle":"核苷酸代谢","localNumber":55,"number":55,"type":"recall","question":"嘧啶核苷酸的第几位碳原子来自于CO2 的碳","answer":"2"},{"id":"c10-q056","chapterIndex":10,"chapterTitle":"核苷酸代谢","localNumber":56,"number":56,"type":"recall","question":"嘧啶核苷酸从头合成的原料是","answer":"CO2、氨基酸、磷酸核糖"},{"id":"c10-q057","chapterIndex":10,"chapterTitle":"核苷酸代谢","localNumber":57,"number":57,"type":"recall","question":"UMP","answer":"抑制氨基甲酰磷酸合成酶l"},{"id":"c10-q058","chapterIndex":10,"chapterTitle":"核苷酸代谢","localNumber":58,"number":58,"type":"recall","question":"MTX","answer":"叶酸类似物"},{"id":"c10-q059","chapterIndex":10,"chapterTitle":"核苷酸代谢","localNumber":59,"number":59,"type":"recall","question":"别嘌呤醇","answer":"次黄嘌呤类似物"},{"id":"c10-q060","chapterIndex":10,"chapterTitle":"核苷酸代谢","localNumber":60,"number":60,"type":"recall","question":"在体内能分解生成β-氨基异丁酸的是","answer":"TMP"},{"id":"c10-q061","chapterIndex":10,"chapterTitle":"核苷酸代谢","localNumber":61,"number":61,"type":"recall","question":"嘧啶核苷酸合成障碍","answer":"乳清酸尿症"},{"id":"c10-q062","chapterIndex":10,"chapterTitle":"核苷酸代谢","localNumber":62,"number":62,"type":"recall","question":"HGPRT 缺陷","answer":"Lesch-Nyhan 综合征"},{"id":"c10-q063","chapterIndex":10,"chapterTitle":"核苷酸代谢","localNumber":63,"number":63,"type":"recall","question":"关于脱氧胸腺嘧啶核苷酸的生成，描述错误的是","answer":"N5-甲基四氢叶酸作为甲基供体"},{"id":"c10-q064","chapterIndex":10,"chapterTitle":"核苷酸代谢","localNumber":64,"number":64,"type":"recall","question":"关于嘧啶磷酸核糖转移酶，描述错误的是","answer":"胞嘧啶是其底物"},{"id":"c10-q065","chapterIndex":10,"chapterTitle":"核苷酸代谢","localNumber":65,"number":65,"type":"recall","question":"关于嘌呤和嘧啶合成的叙述，错误的是","answer":"以上都正确"},{"id":"c10-q066","chapterIndex":10,"chapterTitle":"核苷酸代谢","localNumber":66,"number":66,"type":"recall","question":"能够同时受到嘌呤核苷酸和嘧啶核苷酸反馈抑制的酶是","answer":"PRPP 合成酶"},{"id":"c11-q001","chapterIndex":11,"chapterTitle":"代谢的整合与调节","localNumber":1,"number":1,"type":"recall","question":"生长激素分泌过多可产生的代谢异常是","answer":"垂体性糖尿"},{"id":"c11-q002","chapterIndex":11,"chapterTitle":"代谢的整合与调节","localNumber":2,"number":2,"type":"recall","question":"正常分泌时促进蛋白质合成为主，过量分泌时促进分解为主的激素是","answer":"生长激素"},{"id":"c12-q001","chapterIndex":12,"chapterTitle":"DNA的合成","localNumber":1,"number":1,"type":"recall","question":"关于DNA-pol I 的表述,错误的是","answer":"是大肠杆菌主要的复制酶"},{"id":"c12-q002","chapterIndex":12,"chapterTitle":"DNA的合成","localNumber":2,"number":2,"type":"recall","question":"DNA 连接酶在下列哪一个过程中是不需要的","answer":"DNA 断裂和修饰"},{"id":"c12-q003","chapterIndex":12,"chapterTitle":"DNA的合成","localNumber":3,"number":3,"type":"recall","question":"下列关于DNA 聚合酶正确说法是","answer":"真核生物的DNA-pole 与原核生物的DNA-poll 作用相似、在原核生物细胞内真正起复制作用的酶是DNA-pol 川l、a 和6-DNA 聚合酶是真核生物DNA 复制中起主要作用的酶、原核生物的三种DNA 聚合酶都有3'→5'核酸外切酶活性"},{"id":"c12-q004","chapterIndex":12,"chapterTitle":"DNA的合成","localNumber":4,"number":4,"type":"recall","question":"原核生物DNA 复制不需要","answer":"端粒酶"},{"id":"c12-q005","chapterIndex":12,"chapterTitle":"DNA的合成","localNumber":5,"number":5,"type":"recall","question":"原核生物和真核生物的DNA 聚合酶","answer":"都用dNTP 作底物、都需RNA 引物、都沿5 至3 方向延长"},{"id":"c12-q006","chapterIndex":12,"chapterTitle":"DNA的合成","localNumber":6,"number":6,"type":"recall","question":"在DNA 复制中RNA 引I 物的作用是","answer":"为合成DNA 提供3'-OH 末端"},{"id":"c12-q007","chapterIndex":12,"chapterTitle":"DNA的合成","localNumber":7,"number":7,"type":"recall","question":"DNA 复制时，下列哪种酶是必要的","answer":"拓扑异构酶"},{"id":"c12-q008","chapterIndex":12,"chapterTitle":"DNA的合成","localNumber":8,"number":8,"type":"recall","question":"拓扑异构酶在DNA 复制中的作用是","answer":"理顺DNA 使其不会打结、缠绕"},{"id":"c12-q009","chapterIndex":12,"chapterTitle":"DNA的合成","localNumber":9,"number":9,"type":"recall","question":"与DNA 复制的起始有关的酶和蛋白质有","answer":"解螺旋酶、DnaB 蛋白、引物酶"},{"id":"c12-q010","chapterIndex":12,"chapterTitle":"DNA的合成","localNumber":10,"number":10,"type":"recall","question":"关于原核生物的DNA 聚合酶，下列说法正确的是","answer":"DNA 聚合酶川由10 种亚基组成、都有核酸外切酶活性"},{"id":"c12-q011","chapterIndex":12,"chapterTitle":"DNA的合成","localNumber":11,"number":11,"type":"recall","question":"DNA 拓扑异构酶的作用是","answer":"使DNA 断开旋转复合不致打结、缠绕"},{"id":"c12-q012","chapterIndex":12,"chapterTitle":"DNA的合成","localNumber":12,"number":12,"type":"recall","question":"原核细胞DNA 聚合酶III 上具有校对功能的亚基是","answer":"ε亚基"},{"id":"c12-q013","chapterIndex":12,"chapterTitle":"DNA的合成","localNumber":13,"number":13,"type":"recall","question":"关于DNA 复制，下列说法正确的是","answer":"在解螺旋酶的作用下，DNA 双链间氢键断裂，双链打开、新链合成的方向是5→3、最后切去引物，由连接酶连接"},{"id":"c12-q014","chapterIndex":12,"chapterTitle":"DNA的合成","localNumber":14,"number":14,"type":"recall","question":"原核生物和真核生物复制延长有如下不同","answer":"引物长度、冈崎片段长度、引物生成的次数、在一个复制子上的复制速度、催化延长的酶"},{"id":"c12-q015","chapterIndex":12,"chapterTitle":"DNA的合成","localNumber":15,"number":15,"type":"recall","question":"DNA 聚合酶I 的作用是","answer":"参与DNA 的损伤与修复、具有3'→5'外切酶活性、填补合成片段间的空隙、Klenow 片段是分子生物学研究中常用的工具酶"},{"id":"c12-q016","chapterIndex":12,"chapterTitle":"DNA的合成","localNumber":16,"number":16,"type":"recall","question":"DNA 连接酶的催化作用需要","answer":"ATP 供能"},{"id":"c12-q017","chapterIndex":12,"chapterTitle":"DNA的合成","localNumber":17,"number":17,"type":"recall","question":"参与真核核内DNA 随从链合成的酶是","answer":"DNA polδ"},{"id":"c12-q018","chapterIndex":12,"chapterTitle":"DNA的合成","localNumber":18,"number":18,"type":"recall","question":"大肠杆菌DNA 复制时,1.DNA 聚合酶IIl;2.解链酶;3.DNA 聚合酶I;4.引I 物;5.DNA 连接酶;6.拓扩","answer":"6,2,4,1,3,5"},{"id":"c12-q019","chapterIndex":12,"chapterTitle":"DNA的合成","localNumber":19,"number":19,"type":"recall","question":"关于大肠杆菌DNA 聚合酶川的描述错误的是","answer":"催化dNTP 连接到DNA 片段的5'羟基末端"},{"id":"c12-q020","chapterIndex":12,"chapterTitle":"DNA的合成","localNumber":20,"number":20,"type":"recall","question":"DNA 复制时，以序列5'-CAGT-3'为模板合成的互补结构是","answer":"5'-ACTG-3'"},{"id":"c12-q021","chapterIndex":12,"chapterTitle":"DNA的合成","localNumber":21,"number":21,"type":"recall","question":"逆转录的遗传信息流向是","answer":"RNA→DNA"},{"id":"c12-q022","chapterIndex":12,"chapterTitle":"DNA的合成","localNumber":22,"number":22,"type":"recall","question":"合成DNA 的原料是","answer":"dATP、dGTP、dCTP、dTTP"},{"id":"c12-q023","chapterIndex":12,"chapterTitle":"DNA的合成","localNumber":23,"number":23,"type":"recall","question":"能以RNA 为模板催化合成与RNA 互补的DNA（cDNA）的酶称 为","answer":"反转录酶"},{"id":"c12-q024","chapterIndex":12,"chapterTitle":"DNA的合成","localNumber":24,"number":24,"type":"recall","question":"关于DNA 聚合酶的叙述错误的是","answer":"以NTP 为原料"},{"id":"c12-q025","chapterIndex":12,"chapterTitle":"DNA的合成","localNumber":25,"number":25,"type":"recall","question":"在DNA 复制中RNA 引物的功能（作用）是","answer":"提供3'-0H 末端作为合成新DNA 链的起点"},{"id":"c12-q026","chapterIndex":12,"chapterTitle":"DNA的合成","localNumber":26,"number":26,"type":"recall","question":"逆转录是指","answer":"以RNA 为模板合成DNA"},{"id":"c12-q027","chapterIndex":12,"chapterTitle":"DNA的合成","localNumber":27,"number":27,"type":"recall","question":"仅在复制过程中合成短链RNA 分子的酶是","answer":"引物酶"},{"id":"c13-q001","chapterIndex":13,"chapterTitle":"RNA的生物合成","localNumber":1,"number":1,"type":"recall","question":"真核生物转录生成的mRNA 前体的加工过程不包括","answer":"磷酸化修饰"},{"id":"c13-q002","chapterIndex":13,"chapterTitle":"RNA的生物合成","localNumber":2,"number":2,"type":"recall","question":"下列有关真核细胞mRNA 的叙述，错误的是","answer":"该mRNA 为多顺反子"},{"id":"c13-q003","chapterIndex":13,"chapterTitle":"RNA的生物合成","localNumber":3,"number":3,"type":"recall","question":"RNA 的合成方向是","answer":"5'→3'"},{"id":"c13-q004","chapterIndex":13,"chapterTitle":"RNA的生物合成","localNumber":4,"number":4,"type":"recall","question":"生物界中催化RNA 转录的酶种类较多，在真核生物中有四种酶分别催化不同RNA 的转 录，下列催化真核mRNA 转","answer":"RNA 聚合酶川I"},{"id":"c13-q005","chapterIndex":13,"chapterTitle":"RNA的生物合成","localNumber":5,"number":5,"type":"recall","question":"p(rho)因子能辨别模板DNA 链上特殊的终止位点，终止转录，p 因子是一种","answer":"蛋白质"},{"id":"c13-q006","chapterIndex":13,"chapterTitle":"RNA的生物合成","localNumber":6,"number":6,"type":"recall","question":"最适合o 因子(sigmafactor)的叙述是","answer":"它是RNA 聚合酶的一个亚基，可识别转录的起始信号"},{"id":"c13-q007","chapterIndex":13,"chapterTitle":"RNA的生物合成","localNumber":7,"number":7,"type":"recall","question":"有关真核生物启动子的叙述不正确的是","answer":"在-35 区含TTGACA 序列、在-10 区含TATAAT 序列、在-25 区附近含CAAT 序列、所有基因都含TATA 序列"},{"id":"c13-q008","chapterIndex":13,"chapterTitle":"RNA的生物合成","localNumber":8,"number":8,"type":"recall","question":"隔断基因线性表达的序列是","answer":"内含子"},{"id":"c13-q009","chapterIndex":13,"chapterTitle":"RNA的生物合成","localNumber":9,"number":9,"type":"recall","question":"以下属于顺式作用元件的是","answer":"启动子、增强子、沉默子"},{"id":"c13-q010","chapterIndex":13,"chapterTitle":"RNA的生物合成","localNumber":10,"number":10,"type":"recall","question":"催化转录生成tRNA 和5S-rRNA 的酶是","answer":"RNA 聚合酶I 川"},{"id":"c13-q011","chapterIndex":13,"chapterTitle":"RNA的生物合成","localNumber":11,"number":11,"type":"recall","question":"能辅助真核生物RNA 聚合酶结合启动子的是","answer":"转录因子"},{"id":"c13-q012","chapterIndex":13,"chapterTitle":"RNA的生物合成","localNumber":12,"number":12,"type":"recall","question":"5'AATAA 是真核生物的","answer":"转录终止的修饰点"},{"id":"c13-q013","chapterIndex":13,"chapterTitle":"RNA的生物合成","localNumber":13,"number":13,"type":"recall","question":"真核生物经转录作用生成的mRNA 是","answer":"单顺反子"},{"id":"c13-q014","chapterIndex":13,"chapterTitle":"RNA的生物合成","localNumber":14,"number":14,"type":"recall","question":"真核生物转录时结合RNA 聚合酶的蛋白质称为","answer":"转录因子"},{"id":"c13-q015","chapterIndex":13,"chapterTitle":"RNA的生物合成","localNumber":15,"number":15,"type":"recall","question":"关于TFIIA 的功能叙述正确的是","answer":"稳定TFII"},{"id":"c13-q016","chapterIndex":13,"chapterTitle":"RNA的生物合成","localNumber":16,"number":16,"type":"recall","question":"关于转录因子(TF)叙述正确的一项是","answer":"是转录调控中的反式作用因子"},{"id":"c13-q017","chapterIndex":13,"chapterTitle":"RNA的生物合成","localNumber":17,"number":17,"type":"recall","question":"有关真核细胞RNA 聚合酶I 叙述正确的是","answer":"催化合成mRNA 前体、对鹅膏蕈碱极敏感"},{"id":"c13-q018","chapterIndex":13,"chapterTitle":"RNA的生物合成","localNumber":18,"number":18,"type":"recall","question":"真核生物结构基因包括","answer":"外显子和内含子"},{"id":"c13-q019","chapterIndex":13,"chapterTitle":"RNA的生物合成","localNumber":19,"number":19,"type":"recall","question":"TFIIB 的功能是","answer":"促进RNA-pollI 结合"},{"id":"c13-q020","chapterIndex":13,"chapterTitle":"RNA的生物合成","localNumber":20,"number":20,"type":"recall","question":"真核生物转录终止修饰点序列是","answer":"AATAAA 和其下游GT 序列"},{"id":"c13-q021","chapterIndex":13,"chapterTitle":"RNA的生物合成","localNumber":21,"number":21,"type":"recall","question":"真核生物RNApolII 催化的转录产物是","answer":"hnRNA"},{"id":"c13-q022","chapterIndex":13,"chapterTitle":"RNA的生物合成","localNumber":22,"number":22,"type":"recall","question":"转录因子(TFI、II、III)的命名根据是","answer":"真核生物细胞中有RNA 聚合酶I、II、川I"},{"id":"c13-q023","chapterIndex":13,"chapterTitle":"RNA的生物合成","localNumber":23,"number":23,"type":"recall","question":"RNA 的转录过程分为","answer":"转录的起始、延长和终止"},{"id":"c13-q024","chapterIndex":13,"chapterTitle":"RNA的生物合成","localNumber":24,"number":24,"type":"recall","question":"对原核生物转录起始点的描述错误的是","answer":"转录因子辨认结合在-35 区序列"},{"id":"c13-q025","chapterIndex":13,"chapterTitle":"RNA的生物合成","localNumber":25,"number":25,"type":"recall","question":"有关转录延长阶段的说法，正确的是","answer":"碱基对的稳定性为G=C>A=T>A=U"},{"id":"c13-q026","chapterIndex":13,"chapterTitle":"RNA的生物合成","localNumber":26,"number":26,"type":"recall","question":"关于大肠杆菌的转录过程，叙述正确的是","answer":"转录后不久，就开始翻译"},{"id":"c13-q027","chapterIndex":13,"chapterTitle":"RNA的生物合成","localNumber":27,"number":27,"type":"recall","question":"原核细胞RNA 聚合酶的抑制剂是","answer":"四环素、利福霉素、红霉素"},{"id":"c13-q028","chapterIndex":13,"chapterTitle":"RNA的生物合成","localNumber":28,"number":28,"type":"recall","question":"关于p 因子的功能叙述正确的是","answer":"参与转录的终止过程"},{"id":"c13-q029","chapterIndex":13,"chapterTitle":"RNA的生物合成","localNumber":29,"number":29,"type":"recall","question":"下列碱基序列中能形成发夹结构的是","answer":"TGGGATTTTCCCA"},{"id":"c13-q030","chapterIndex":13,"chapterTitle":"RNA的生物合成","localNumber":30,"number":30,"type":"recall","question":"有关原核生物转录终止的叙述正确的是","answer":"可以不依赖p 因子、末端连续的U 形成的发夹结构改变了RNA 聚合酶构象"},{"id":"c13-q031","chapterIndex":13,"chapterTitle":"RNA的生物合成","localNumber":31,"number":31,"type":"recall","question":"原核生物启动子的-10 区的保守序列是","answer":"TATAAT"},{"id":"c13-q032","chapterIndex":13,"chapterTitle":"RNA的生物合成","localNumber":32,"number":32,"type":"recall","question":"关于RNA 的生物合成，描述正确的是","answer":"DNA 双链中一股单链是转录模板"},{"id":"c13-q033","chapterIndex":13,"chapterTitle":"RNA的生物合成","localNumber":33,"number":33,"type":"recall","question":"以下RNA 转录终止子的结构描述正确的是","answer":"终止信号含有GC 富集区和AT 富集区"},{"id":"c13-q034","chapterIndex":13,"chapterTitle":"RNA的生物合成","localNumber":34,"number":34,"type":"recall","question":"DNA 分子上能被RNA 聚合酶特异结合的部位叫作","answer":"启动子"},{"id":"c13-q035","chapterIndex":13,"chapterTitle":"RNA的生物合成","localNumber":35,"number":35,"type":"recall","question":"关于原核RNA 聚合酶叙述正确的是","answer":"全酶中包括一个o 因子"},{"id":"c13-q036","chapterIndex":13,"chapterTitle":"RNA的生物合成","localNumber":36,"number":36,"type":"recall","question":"DNA 上的外显子是","answer":"被转录也被翻译的序列"},{"id":"c13-q037","chapterIndex":13,"chapterTitle":"RNA的生物合成","localNumber":37,"number":37,"type":"recall","question":"成熟mRNA 的前体是","answer":"hnRNA"},{"id":"c13-q038","chapterIndex":13,"chapterTitle":"RNA的生物合成","localNumber":38,"number":38,"type":"recall","question":"催化转录合成RNA 的酶是","answer":"DNA 指导的RNA 聚合酶"},{"id":"c13-q039","chapterIndex":13,"chapterTitle":"RNA的生物合成","localNumber":39,"number":39,"type":"recall","question":"下列属于反式作用因子的是","answer":"转录因子"},{"id":"c13-q040","chapterIndex":13,"chapterTitle":"RNA的生物合成","localNumber":40,"number":40,"type":"recall","question":"参与转录过程的酶是","answer":"RNA 聚合酶"},{"id":"c14-q001","chapterIndex":14,"chapterTitle":"蛋白质的合成","localNumber":1,"number":1,"type":"recall","question":"反密码子摆动性的生物学意义是","answer":"维持生物表型稳定"},{"id":"c14-q002","chapterIndex":14,"chapterTitle":"蛋白质的合成","localNumber":2,"number":2,"type":"recall","question":"反密码子UAG 识别的mRNA 上的密码子是","answer":"CUA"},{"id":"c15-q001","chapterIndex":15,"chapterTitle":"肝的生物化学","localNumber":1,"number":1,"type":"recall","question":"胆汁中促进脂肪消化和吸收的有效成分是","answer":"胆盐"},{"id":"c15-q002","chapterIndex":15,"chapterTitle":"肝的生物化学","localNumber":2,"number":2,"type":"recall","question":"肝硬化患者最严重的并发症是","answer":"肝性脑病"},{"id":"c15-q003","chapterIndex":15,"chapterTitle":"肝的生物化学","localNumber":3,"number":3,"type":"recall","question":"下列不参与肝生物转化第二相反应的酶是","answer":"肽基转移酶"},{"id":"c15-q004","chapterIndex":15,"chapterTitle":"肝的生物化学","localNumber":4,"number":4,"type":"recall","question":"胆汁中与消化有关最重要的物质是","answer":"胆盐"},{"id":"c15-q005","chapterIndex":15,"chapterTitle":"肝的生物化学","localNumber":5,"number":5,"type":"recall","question":"下列关于胆色素的叙述，正确的是","answer":"铁卟啉化合物的分解代谢产物"},{"id":"c15-q006","chapterIndex":15,"chapterTitle":"肝的生物化学","localNumber":6,"number":6,"type":"recall","question":"正常成年人每日的胆汁分泌量是","answer":"800～1200 mL"},{"id":"c15-q007","chapterIndex":15,"chapterTitle":"肝的生物化学","localNumber":7,"number":7,"type":"recall","question":"肝脏的血液供应来自门静脉的约占","answer":"70～75%"},{"id":"c15-q008","chapterIndex":15,"chapterTitle":"肝的生物化学","localNumber":8,"number":8,"type":"recall","question":"正常情况下适度升高血胆汁酸浓度的结果是","answer":"胆固醇7α-羟化酶合成抑制"},{"id":"c15-q009","chapterIndex":15,"chapterTitle":"肝的生物化学","localNumber":9,"number":9,"type":"recall","question":"胆汁促进脂肪消化和吸收的主要原因","answer":"胆盐对脂肪的乳化作用"},{"id":"c15-q010","chapterIndex":15,"chapterTitle":"肝的生物化学","localNumber":10,"number":10,"type":"recall","question":"关于雌、孕激素生物合成和代谢，正确的是","answer":"甾体激素主要在肝脏代谢"},{"id":"c15-q011","chapterIndex":15,"chapterTitle":"肝的生物化学","localNumber":11,"number":11,"type":"recall","question":"灭活睾酮的器官是","answer":"肝脏"},{"id":"c15-q012","chapterIndex":15,"chapterTitle":"肝的生物化学","localNumber":12,"number":12,"type":"recall","question":"男，45岁。急性黄疸型肝炎患者，经治疗无效，症状渐加重。诊断重型肝炎最主要的依据是","answer":"凝血酶原活动度小于40%"},{"id":"c15-q013","chapterIndex":15,"chapterTitle":"肝的生物化学","localNumber":13,"number":13,"type":"recall","question":"有关足月新生儿病理性黄疸的特点，错误的是","answer":"血清结合胆红素＜34μmol/L"},{"id":"c15-q014","chapterIndex":15,"chapterTitle":"肝的生物化学","localNumber":14,"number":14,"type":"recall","question":"正常人尿中的主要色素","answer":"胆色素"},{"id":"c15-q015","chapterIndex":15,"chapterTitle":"肝的生物化学","localNumber":15,"number":15,"type":"recall","question":"发生在肝生化转化第二阶段的是","answer":"葡萄糖醛酸结合反应"},{"id":"c15-q016","chapterIndex":15,"chapterTitle":"肝的生物化学","localNumber":16,"number":16,"type":"recall","question":"胆汁可促进","answer":"维生素A的吸收"},{"id":"c15-q017","chapterIndex":15,"chapterTitle":"肝的生物化学","localNumber":17,"number":17,"type":"recall","question":"女，25岁，平时无出血倾向，食欲良好。检查发现红细胞3×10¹²/L，Hb 90g/L，WBC 8.0×10⁹/L。血清总胆红素82μmol/L，非结合胆红素62μmol/L，ALT 20μ，ALP 10μ。若验尿，最可能出现的结果是","answer":"尿胆原阳性，尿胆红素阴性"},{"id":"c15-q018","chapterIndex":15,"chapterTitle":"肝的生物化学","localNumber":18,"number":18,"type":"recall","question":"男，足月产，生后3天出现皮肤轻度黄染，吃奶好，无发热。肝脾不大，脐无分泌物，血清总胆红素175μmol/L（10mg/dl），血型母A子O，应考虑为","answer":"生理性黄疸"},{"id":"c15-q019","chapterIndex":15,"chapterTitle":"肝的生物化学","localNumber":19,"number":19,"type":"recall","question":"不符合新生儿生理性黄疸的原因是","answer":"红细胞内酶发育不成熟"},{"id":"c16-q001","chapterIndex":16,"chapterTitle":"血液的生物化学","localNumber":1,"number":1,"type":"recall","question":"凝血酶的主要作用是","answer":"分解因子Ⅰ"},{"id":"c16-q002","chapterIndex":16,"chapterTitle":"血液的生物化学","localNumber":2,"number":2,"type":"recall","question":"血浆蛋白浓度降低所致水肿的原因是","answer":"血浆胶体渗透压降低"},{"id":"c16-q003","chapterIndex":16,"chapterTitle":"血液的生物化学","localNumber":3,"number":3,"type":"recall","question":"ABO血型系统的主要抗体是","answer":"IgM"},{"id":"c16-q004","chapterIndex":16,"chapterTitle":"血液的生物化学","localNumber":4,"number":4,"type":"recall","question":"ABO血型中，O型血红细胞表面具有的抗原是","answer":"H抗原"},{"id":"c16-q005","chapterIndex":16,"chapterTitle":"血液的生物化学","localNumber":5,"number":5,"type":"recall","question":"献血者为A型血，经交叉配血试验，主侧不凝集而次侧凝集，受血者的血型应为","answer":"AB型"},{"id":"c16-q006","chapterIndex":16,"chapterTitle":"血液的生物化学","localNumber":6,"number":6,"type":"recall","question":"缺铁性贫血最可靠的诊断依据是","answer":"骨髓中铁粒幼红细胞减少"},{"id":"c16-q007","chapterIndex":16,"chapterTitle":"血液的生物化学","localNumber":7,"number":7,"type":"recall","question":"血红素合成障碍所致的贫血是","answer":"缺铁性贫血"},{"id":"c16-q008","chapterIndex":16,"chapterTitle":"血液的生物化学","localNumber":8,"number":8,"type":"recall","question":"合成血红素的原料是","answer":"琥珀酰CoA、甘氨酸、Fe²⁺"},{"id":"c16-q009","chapterIndex":16,"chapterTitle":"血液的生物化学","localNumber":9,"number":9,"type":"recall","question":"AB血型人的红细胞膜上和血清中分别含","answer":"A、B凝集原，不含抗A抗B凝集素"},{"id":"c16-q010","chapterIndex":16,"chapterTitle":"血液的生物化学","localNumber":10,"number":10,"type":"recall","question":"合成血红素的关键酶是","answer":"ALA合酶"},{"id":"c16-q011","chapterIndex":16,"chapterTitle":"血液的生物化学","localNumber":11,"number":11,"type":"recall","question":"主要在肝外组织合成的蛋白质是","answer":"γ球蛋白"},{"id":"c16-q012","chapterIndex":16,"chapterTitle":"血液的生物化学","localNumber":12,"number":12,"type":"recall","question":"具有氧化酶活性的是","answer":"铜蓝蛋白"},{"id":"c16-q013","chapterIndex":16,"chapterTitle":"血液的生物化学","localNumber":13,"number":13,"type":"recall","question":"10月女婴，因面色不好就医，查Hb110g/L。为了明确该婴是否有体内贮铁减少，最重要的实验室检查是","answer":"铁蛋白测定"},{"id":"c16-q014","chapterIndex":16,"chapterTitle":"血液的生物化学","localNumber":14,"number":14,"type":"recall","question":"转运游离脂肪酸的是","answer":"清（白）蛋白"},{"id":"c16-q015","chapterIndex":16,"chapterTitle":"血液的生物化学","localNumber":15,"number":15,"type":"recall","question":"正常人体血液总量占体重的","answer":"8%"},{"id":"c16-q016","chapterIndex":16,"chapterTitle":"血液的生物化学","localNumber":16,"number":16,"type":"recall","question":"能够运输脂肪酸的蛋白质是","answer":"白蛋白"},{"id":"c16-q017","chapterIndex":16,"chapterTitle":"血液的生物化学","localNumber":17,"number":17,"type":"recall","question":"诊断成年女性贫血的标准为血红蛋白浓度低于","answer":"110g/L"},{"id":"c16-q018","chapterIndex":16,"chapterTitle":"血液的生物化学","localNumber":18,"number":18,"type":"recall","question":"男性，18岁。因头痛针刺合谷穴后，次日局部形成血肿。半年前曾因右膝关节轻度外伤而出血。该患者出血最可能的机制是","answer":"凝血功能异常"},{"id":"c17-q001","chapterIndex":17,"chapterTitle":"临床综合","localNumber":1,"number":1,"type":"recall","question":"男性，45岁，酗酒后8小时出现中上腹疼痛，放射至两侧腰部，伴恶心呕吐。体检腹部有压痛、肌紧张及两侧腰腹部出现蓝棕色斑，血压75/55mmHg，脉搏110次/分，最可能的诊断是","answer":"急性胰腺炎"},{"id":"c17-q002","chapterIndex":17,"chapterTitle":"临床综合","localNumber":2,"number":2,"type":"recall","question":"男，40岁。饮酒后持续性上腹疼痛10小时，向腰背部放射，伴恶心，呕吐，发热，无血尿。对明确诊断最有意义的检查是","answer":"血清脂肪酶"},{"id":"c17-q003","chapterIndex":17,"chapterTitle":"临床综合","localNumber":3,"number":3,"type":"recall","question":"男，55岁。上腹疼痛8小时。进食高脂餐并饮酒后出现上腹痛，呕吐2次后疼痛无缓解。查体T37.8℃，巩膜轻度黄染，心肺未见异常，上腹偏左压痛、反跳痛阳性。最有诊断意义的辅助检查是","answer":"血清脂肪酶"},{"id":"c17-q004","chapterIndex":17,"chapterTitle":"临床综合","localNumber":4,"number":4,"type":"recall","question":"代谢性酸中毒病人一般不表现为","answer":"尿液呈中性"},{"id":"c17-q005","chapterIndex":17,"chapterTitle":"临床综合","localNumber":5,"number":5,"type":"recall","question":"成人重度肥胖是指体重至少超过标准体重的","answer":"0.5"},{"id":"c17-q006","chapterIndex":17,"chapterTitle":"临床综合","localNumber":6,"number":6,"type":"recall","question":"影响胃酸最大分泌量的主要因素是","answer":"壁细胞的数量"},{"id":"c17-q007","chapterIndex":17,"chapterTitle":"临床综合","localNumber":7,"number":7,"type":"recall","question":"营养素的需要量是指","answer":"为满足机体需要，每日必需由膳食摄取以满足机体需要的量"},{"id":"c17-q008","chapterIndex":17,"chapterTitle":"临床综合","localNumber":8,"number":8,"type":"recall","question":"神经-骨骼肌接头处的化学递质是","answer":"乙酰胆碱"},{"id":"c17-q009","chapterIndex":17,"chapterTitle":"临床综合","localNumber":9,"number":9,"type":"recall","question":"补体系统在激活后可以","answer":"裂解细菌"},{"id":"c17-q010","chapterIndex":17,"chapterTitle":"临床综合","localNumber":10,"number":10,"type":"recall","question":"CO₂在肺部排出比率最高的血液运输形式是","answer":"物理溶解的CO₂"},{"id":"c17-q011","chapterIndex":17,"chapterTitle":"临床综合","localNumber":11,"number":11,"type":"recall","question":"关于气体在血液中运输的叙述，错误的是","answer":"O₂和Hb结合反应快并需要酶催化"},{"id":"c17-q012","chapterIndex":17,"chapterTitle":"临床综合","localNumber":12,"number":12,"type":"recall","question":"急性细菌性炎症的早期主要渗出细胞是","answer":"中性粒细胞"}]};
+
+</script>
+    <script>
+(function () {
+  "use strict";
+
+  const DATA = window.BIOCHEM_DATA;
+  const STORAGE_KEY = "biochem-quiz:v1";
+  const PAGE_SIZE = 60;
+
+  if (!DATA || !Array.isArray(DATA.questions)) {
+    document.body.textContent = "题库数据加载失败，请重新下载完整文件。";
+    return;
+  }
+
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $ = (selector, root = document) => [...root.querySelectorAll(selector)];
+
+  const elements = {
+    menuButton: $("#menuButton"),
+    sidebar: $("#sidebar"),
+    sidebarBackdrop: $("#sidebarBackdrop"),
+    brandHome: $("#brandHome"),
+    themeButton: $("#themeButton"),
+    helpButton: $("#helpButton"),
+    helpDialog: $("#helpDialog"),
+    dialogCloseButton: $("#dialogCloseButton"),
+    progressRing: $("#progressRing"),
+    masteredPercent: $("#masteredPercent"),
+    masteredCount: $("#masteredCount"),
+    chapterList: $("#chapterList"),
+    clearChapterButton: $("#clearChapterButton"),
+    resetButton: $("#resetButton"),
+    modeButtons: $(".mode-button"),
+    practiceView: $("#practiceView"),
+    browseView: $("#browseView"),
+    practiceEyebrow: $("#practiceEyebrow"),
+    practiceTitle: $("#practiceTitle"),
+    randomOrderButton: $("#randomOrderButton"),
+    drawQuestionButton: $("#drawQuestionButton"),
+    deckMasteredTitle: $("#deckMasteredTitle"),
+    deckMasteredLabel: $("#deckMasteredLabel"),
+    deckProgressBar: $("#deckProgressBar"),
+    questionPosition: $("#questionPosition"),
+    deckLength: $("#deckLength"),
+    quizCard: $("#quizCard"),
+    questionChapter: $("#questionChapter"),
+    questionType: $("#questionType"),
+    questionId: $("#questionId"),
+    favoriteButton: $("#favoriteButton"),
+    questionText: $("#questionText"),
+    recallHint: $("#recallHint"),
+    revealButton: $("#revealButton"),
+    answerPanel: $("#answerPanel"),
+    answerText: $("#answerText"),
+    prevButton: $("#prevButton"),
+    nextButton: $("#nextButton"),
+    assessmentButtons: $(".assessment-button"),
+    browseTitle: $("#browseTitle"),
+    browseRandomButton: $("#browseRandomButton"),
+    searchInput: $("#searchInput"),
+    filterTabs: $("#filterTabs"),
+    resultCount: $("#resultCount"),
+    toggleAllAnswersButton: $("#toggleAllAnswersButton"),
+    questionList: $("#questionList"),
+    loadMoreButton: $("#loadMoreButton"),
+    emptyState: $("#emptyState"),
+    toast: $("#toast"),
+  };
+
+  const knownStatuses = new Set(["review", "fuzzy", "mastered"]);
+  let saved = readSavedState();
+  let currentId = null;
+  let navigationIds = [];
+  let selectedChapter = null;
+  let randomOrder = false;
+  let browseFilter = "all";
+  let browseQuery = "";
+  let browseVisible = PAGE_SIZE;
+  let showAllListAnswers = false;
+  let toastTimer = null;
+  let searchTimer = null;
+
+  const state = {
+    mode: "practice",
+    favorites: new Set(
+      Array.isArray(saved.favorites)
+        ? saved.favorites.filter((id) =>
+            DATA.questions.some((question) => question.id === id),
+          )
+        : [],
+    ),
+    statuses: Object.fromEntries(
+      Object.entries(
+        saved.statuses && typeof saved.statuses === "object"
+          ? saved.statuses
+          : {},
+      ).filter(
+        ([id, status]) =>
+          knownStatuses.has(status) &&
+          DATA.questions.some((question) => question.id === id),
+      ),
+    ),
+  };
+
+  function readSavedState() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    } catch {
+      return {};
+    }
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({
+          favorites: [...state.favorites],
+          statuses: state.statuses,
+          lastQuestionId: currentId,
+          theme:
+            document.documentElement.dataset.theme === "dark"
+              ? "dark"
+              : "light",
+        }),
+      );
+    } catch {
+      showToast("当前浏览器无法保存学习记录");
+    }
+  }
+
+  function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    elements.themeButton.title =
+      theme === "dark" ? "切换到浅色模式" : "切换到深色模式";
+    elements.themeButton.setAttribute(
+      "aria-label",
+      theme === "dark" ? "切换到浅色模式" : "切换到深色模式",
+    );
+  }
+
+  applyTheme(
+    saved.theme === "dark" ||
+      (!saved.theme &&
+        window.matchMedia &&
+        window.matchMedia("(prefers-color-scheme: dark)").matches)
+      ? "dark"
+      : "light",
+  );
+
+  function getChapter(chapterIndex) {
+    return DATA.chapters.find((chapter) => chapter.index === chapterIndex);
+  }
+
+  function getScopeQuestions() {
+    return selectedChapter === null
+      ? DATA.questions
+      : DATA.questions.filter(
+          (question) => question.chapterIndex === selectedChapter,
+        );
+  }
+
+  function isFavorite(id) {
+    return state.favorites.has(id);
+  }
+
+  function getStatus(id) {
+    return state.statuses[id] || "unseen";
+  }
+
+  function statusText(status) {
+    const labels = {
+      unseen: "未学习",
+      review: "待复习",
+      fuzzy: "需巩固",
+      mastered: "已掌握",
+    };
+    return labels[status] || labels.unseen;
+  }
+
+  function displayChapter(question) {
+    return selectedChapter === null
+      ? `第 ${String(question.chapterIndex).padStart(2, "0")} 章`
+      : getChapter(question.chapterIndex)?.title || "综合题目";
+  }
+
+  function displayQuestionType(question) {
+    return question.type === "judgment" ? "判断题" : "回忆题";
+  }
+
+  function shuffle(items) {
+    const copy = [...items];
+    for (let index = copy.length - 1; index > 0; index -= 1) {
+      const swapIndex = Math.floor(Math.random() * (index + 1));
+      [copy[index], copy[swapIndex]] = [copy[swapIndex], copy[index]];
+    }
+    return copy;
+  }
+
+  function rebuildNavigation() {
+    const scope = getScopeQuestions();
+    navigationIds = randomOrder
+      ? shuffle(scope.map((question) => question.id))
+      : scope.map((question) => question.id);
+
+    if (!navigationIds.includes(currentId)) {
+      currentId =
+        selectedChapter === null &&
+        saved.lastQuestionId &&
+        navigationIds.includes(saved.lastQuestionId)
+          ? saved.lastQuestionId
+          : navigationIds[0] || null;
+    }
+  }
+
+  function currentQuestion() {
+    return DATA.questions.find((question) => question.id === currentId);
+  }
+
+  function renderSidebar() {
+    elements.chapterList.textContent = "";
+
+    const allButton = document.createElement("button");
+    allButton.type = "button";
+    allButton.className = `chapter-button${selectedChapter === null ? " is-active" : ""}`;
+    allButton.dataset.chapter = "all";
+    allButton.innerHTML =
+      '<span class="chapter-index">∑</span><span class="chapter-name">全部章节</span>';
+    const allCount = document.createElement("span");
+    allCount.className = "chapter-count";
+    allCount.textContent = DATA.metadata.totalQuestions;
+    allButton.append(allCount);
+    allButton.addEventListener("click", () => selectChapter(null));
+    elements.chapterList.append(allButton);
+
+    for (const chapter of DATA.chapters) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = `chapter-button${
+        selectedChapter === chapter.index ? " is-active" : ""
+      }`;
+      button.dataset.chapter = String(chapter.index);
+
+      const index = document.createElement("span");
+      index.className = "chapter-index";
+      index.textContent = String(chapter.index).padStart(2, "0");
+
+      const name = document.createElement("span");
+      name.className = "chapter-name";
+      name.textContent = chapter.title;
+      name.title = chapter.title;
+
+      const count = document.createElement("span");
+      count.className = "chapter-count";
+      count.textContent = chapter.actualCount;
+
+      button.append(index, name, count);
+      button.addEventListener("click", () => selectChapter(chapter.index));
+      elements.chapterList.append(button);
+    }
+
+    const masteredTotal = DATA.questions.filter(
+      (question) => getStatus(question.id) === "mastered",
+    ).length;
+    const percentageValue =
+      (masteredTotal / DATA.metadata.totalQuestions) * 100;
+    const percentage = Math.round(percentageValue);
+    const degrees = (percentageValue / 100) * 360;
+
+    elements.masteredCount.textContent = masteredTotal;
+    elements.masteredPercent.textContent =
+      percentageValue > 0 && percentage === 0 ? "<1%" : `${percentage}%`;
+    elements.progressRing.style.background =
+      `conic-gradient(var(--amber) ${degrees}deg, rgba(255, 255, 255, 0.1) ${degrees}deg)`;
+  }
+
+  function setAnswerVisible(visible) {
+    elements.answerPanel.hidden = !visible;
+    elements.revealButton.hidden = visible;
+    elements.recallHint.hidden = visible;
+  }
+
+  function renderPractice() {
+    const question = currentQuestion();
+    if (!question) return;
+
+    const position = navigationIds.indexOf(question.id);
+    const scopeQuestions = getScopeQuestions();
+    const masteredInScope = scopeQuestions.filter(
+      (item) => getStatus(item.id) === "mastered",
+    ).length;
+    const masteredPercentage =
+      scopeQuestions.length > 0
+        ? (masteredInScope / scopeQuestions.length) * 100
+        : 0;
+
+    elements.practiceEyebrow.textContent =
+      selectedChapter === null
+        ? `ALL CHAPTERS · ${randomOrder ? "随机练习" : "顺序练习"}`
+        : `CHAPTER ${String(selectedChapter).padStart(2, "0")} · ${
+            randomOrder ? "随机练习" : "顺序练习"
+          }`;
+    elements.practiceTitle.textContent =
+      selectedChapter === null
+        ? "全部章节 · 综合练习"
+        : getChapter(selectedChapter)?.title || "章节练习";
+    elements.deckMasteredTitle.textContent =
+      selectedChapter === null ? "当前范围掌握" : "本章掌握";
+    elements.deckMasteredLabel.textContent = `${masteredInScope} / ${scopeQuestions.length}`;
+    elements.deckProgressBar.style.width = `${masteredPercentage}%`;
+    elements.questionPosition.textContent = String(position + 1).padStart(2, "0");
+    elements.deckLength.textContent = navigationIds.length;
+
+    elements.questionChapter.textContent =
+      selectedChapter === null
+        ? `第 ${String(question.chapterIndex).padStart(2, "0")} 章`
+        : getChapter(question.chapterIndex)?.title || "临床综合";
+    elements.questionType.textContent = displayQuestionType(question);
+    elements.questionId.textContent = `C${String(question.chapterIndex).padStart(
+      2,
+      "0",
+    )} / Q${String(question.localNumber).padStart(3, "0")}`;
+    elements.questionText.textContent = question.question;
+    elements.answerText.textContent = question.answer;
+    elements.favoriteButton.classList.toggle("is-favorite", isFavorite(question.id));
+    elements.favoriteButton.setAttribute(
+      "aria-label",
+      isFavorite(question.id) ? "取消收藏" : "收藏这道题",
+    );
+
+    setAnswerVisible(false);
+  }
+
+  function updatePracticeAnimation(render) {
+    elements.quizCard.classList.add("is-changing");
+    window.setTimeout(() => {
+      render();
+      elements.quizCard.classList.remove("is-changing");
+    }, 120);
+  }
+
+  function moveQuestion(offset) {
+    if (!navigationIds.length) return;
+    const index = navigationIds.indexOf(currentId);
+    const nextIndex =
+      (index + offset + navigationIds.length) % navigationIds.length;
+    currentId = navigationIds[nextIndex];
+    saveState();
+    updatePracticeAnimation(renderPractice);
+  }
+
+  function drawRandomQuestion() {
+    const scope = getScopeQuestions();
+    if (!scope.length) return;
+    const candidates =
+      scope.length > 1
+        ? scope.filter((question) => question.id !== currentId)
+        : scope;
+    currentId = candidates[Math.floor(Math.random() * candidates.length)].id;
+    saveState();
+    updatePracticeAnimation(renderPractice);
+    showToast("已随机抽题");
+  }
+
+  function revealAnswer() {
+    setAnswerVisible(true);
+  }
+
+  function toggleFavorite(id = currentId) {
+    if (!id) return;
+    if (state.favorites.has(id)) {
+      state.favorites.delete(id);
+      showToast("已取消收藏");
+    } else {
+      state.favorites.add(id);
+      showToast("已加入收藏");
+    }
+    saveState();
+    renderSidebar();
+    if (state.mode === "practice") {
+      elements.favoriteButton.classList.toggle("is-favorite", isFavorite(id));
+      elements.favoriteButton.setAttribute(
+        "aria-label",
+        isFavorite(id) ? "取消收藏" : "收藏这道题",
+      );
+    } else {
+      renderBrowse();
+    }
+  }
+
+  function setQuestionStatus(id, status, { advance = false } = {}) {
+    if (state.statuses[id] === status) {
+      delete state.statuses[id];
+    } else {
+      state.statuses[id] = status;
+    }
+    saveState();
+    renderSidebar();
+
+    if (status === "mastered" && state.statuses[id] === "mastered") {
+      showToast("已标记为掌握");
+    } else if (
+      (status === "review" || status === "fuzzy") &&
+      state.statuses[id] === status
+    ) {
+      showToast(status === "review" ? "已加入待复习" : "已标记为需巩固");
+    } else {
+      showToast("已更新学习状态");
+    }
+
+    if (advance) {
+      window.setTimeout(() => moveQuestion(1), 260);
+    }
+  }
+
+  function selectChapter(chapterIndex) {
+    selectedChapter = chapterIndex;
+    currentId = null;
+    rebuildNavigation();
+    renderSidebar();
+    renderPractice();
+    if (state.mode === "browse") {
+      browseVisible = PAGE_SIZE;
+      renderBrowse();
+    }
+    closeSidebar();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function setMode(mode) {
+    state.mode = mode;
+    elements.modeButtons.forEach((button) => {
+      button.classList.toggle("is-active", button.dataset.mode === mode);
+    });
+
+    const isPractice = mode === "practice";
+    elements.practiceView.hidden = !isPractice;
+    elements.browseView.hidden = isPractice;
+
+    if (isPractice) {
+      renderPractice();
+    } else {
+      browseVisible = PAGE_SIZE;
+      renderBrowse();
+      window.setTimeout(() => elements.searchInput.focus(), 80);
+    }
+    closeSidebar();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function openSidebar() {
+    elements.sidebar.classList.add("is-open");
+    elements.sidebarBackdrop.hidden = false;
+    elements.menuButton.setAttribute("aria-expanded", "true");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeSidebar() {
+    elements.sidebar.classList.remove("is-open");
+    elements.sidebarBackdrop.hidden = true;
+    elements.menuButton.setAttribute("aria-expanded", "false");
+    document.body.style.overflow = "";
+  }
+
+  function getBrowseQuestions() {
+    const normalizedQuery = browseQuery.trim().toLocaleLowerCase("zh-CN");
+    return getScopeQuestions().filter((question) => {
+      const status = getStatus(question.id);
+      const matchesQuery =
+        !normalizedQuery ||
+        `${question.question}\n${question.answer}\n${question.chapterTitle}`
+          .toLocaleLowerCase("zh-CN")
+          .includes(normalizedQuery);
+      if (!matchesQuery) return false;
+
+      if (browseFilter === "unseen") return status === "unseen";
+      if (browseFilter === "favorite") return isFavorite(question.id);
+      if (browseFilter === "review") {
+        return status === "review" || status === "fuzzy";
+      }
+      if (browseFilter === "mastered") return status === "mastered";
+      return true;
+    });
+  }
+
+  const icons = {
+    eye:
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12s3.2-5 9-5 9 5 9 5-3.2 5-9 5-9-5-9-5Z"/><circle cx="12" cy="12" r="2.4"/></svg>',
+    star:
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"/></svg>',
+    review:
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="m8 12 2.5 2.5L16.5 8"/></svg>',
+    mastered:
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.6 2.6L16 9"/></svg>',
+  };
+
+  function makeActionButton(action, label, icon, active = false) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.action = action;
+    button.className = active ? "is-active" : "";
+    button.innerHTML = icon;
+    const text = document.createElement("span");
+    text.textContent = label;
+    button.append(text);
+    return button;
+  }
+
+  function buildListCard(question) {
+    const status = getStatus(question.id);
+    const card = document.createElement("article");
+    card.className = `list-card is-${status}`;
+    card.dataset.questionId = question.id;
+
+    const meta = document.createElement("div");
+    meta.className = "list-meta";
+    const chapter = document.createElement("span");
+    chapter.textContent = `第 ${String(question.chapterIndex).padStart(2, "0")} 章 · ${
+      question.chapterTitle
+    }`;
+    const type = document.createElement("span");
+    type.textContent = displayQuestionType(question);
+    const index = document.createElement("span");
+    index.className = "list-index";
+    index.textContent = `Q${String(question.localNumber).padStart(3, "0")}`;
+    meta.append(chapter, type, index);
+
+    const title = document.createElement("h2");
+    title.className = "list-question";
+    title.textContent = question.question;
+
+    const answer = document.createElement("p");
+    answer.className = "list-answer";
+    answer.textContent = question.answer;
+    answer.hidden = !showAllListAnswers;
+
+    const actions = document.createElement("div");
+    actions.className = "list-actions";
+
+    const reveal = makeActionButton(
+      "reveal",
+      showAllListAnswers ? "收起答案" : "显示答案",
+      icons.eye,
+    );
+    const favorite = makeActionButton(
+      "favorite",
+      isFavorite(question.id) ? "已收藏" : "收藏",
+      icons.star,
+      isFavorite(question.id),
+    );
+    const review = makeActionButton(
+      "review",
+      status === "review" ? "移出待复习" : "待复习",
+      icons.review,
+      status === "review",
+    );
+    const mastered = makeActionButton(
+      "mastered",
+      status === "mastered" ? "取消掌握" : "已掌握",
+      icons.mastered,
+      status === "mastered",
+    );
+
+    const statusLabel = document.createElement("span");
+    statusLabel.className = "list-status";
+    statusLabel.textContent = statusText(status);
+
+    actions.append(reveal, favorite, review, mastered, statusLabel);
+    card.append(meta, title, answer, actions);
+
+    card.addEventListener("click", (event) => {
+      const actionButton = event.target.closest("button[data-action]");
+      if (!actionButton) return;
+      const action = actionButton.dataset.action;
+
+      if (action === "reveal") {
+        answer.hidden = !answer.hidden;
+        actionButton.querySelector("span").textContent = answer.hidden
+          ? "显示答案"
+          : "收起答案";
+        return;
+      }
+
+      if (action === "favorite") {
+        toggleFavorite(question.id);
+        return;
+      }
+
+      if (action === "review") {
+        setQuestionStatus(question.id, "review");
+        renderBrowse();
+        return;
+      }
+
+      if (action === "mastered") {
+        setQuestionStatus(question.id, "mastered");
+        renderBrowse();
+      }
+    });
+
+    return card;
+  }
+
+  function renderBrowse() {
+    const results = getBrowseQuestions();
+    const visible = results.slice(0, browseVisible);
+    elements.resultCount.textContent = results.length;
+    elements.browseTitle.textContent =
+      selectedChapter === null
+        ? "题目总览"
+        : getChapter(selectedChapter)?.title || "题目总览";
+    elements.questionList.textContent = "";
+
+    const fragment = document.createDocumentFragment();
+    for (const question of visible) {
+      fragment.append(buildListCard(question));
+    }
+    elements.questionList.append(fragment);
+
+    elements.emptyState.hidden = results.length !== 0;
+    elements.loadMoreButton.hidden =
+      results.length === 0 || browseVisible >= results.length;
+    elements.toggleAllAnswersButton.textContent = showAllListAnswers
+      ? "收起全部答案"
+      : "全部显示答案";
+  }
+
+  function showToast(message) {
+    window.clearTimeout(toastTimer);
+    elements.toast.textContent = message;
+    elements.toast.classList.add("is-visible");
+    toastTimer = window.setTimeout(() => {
+      elements.toast.classList.remove("is-visible");
+    }, 1800);
+  }
+
+  elements.modeButtons.forEach((button) => {
+    button.addEventListener("click", () => setMode(button.dataset.mode));
+  });
+
+  elements.revealButton.addEventListener("click", revealAnswer);
+  elements.prevButton.addEventListener("click", () => moveQuestion(-1));
+  elements.nextButton.addEventListener("click", () => moveQuestion(1));
+  elements.drawQuestionButton.addEventListener("click", drawRandomQuestion);
+  elements.browseRandomButton.addEventListener("click", () => {
+    setMode("practice");
+    drawRandomQuestion();
+  });
+  elements.favoriteButton.addEventListener("click", () =>
+    toggleFavorite(currentId),
+  );
+  elements.assessmentButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      setQuestionStatus(currentId, button.dataset.status, {
+        advance: true,
+      });
+    });
+  });
+
+  elements.randomOrderButton.addEventListener("click", () => {
+    randomOrder = !randomOrder;
+    elements.randomOrderButton.classList.toggle("is-active", randomOrder);
+    elements.randomOrderButton.querySelector("span").textContent = randomOrder
+      ? "恢复顺序"
+      : "随机顺序";
+    rebuildNavigation();
+    renderPractice();
+    showToast(randomOrder ? "已切换为随机顺序" : "已恢复章节顺序");
+  });
+
+  elements.menuButton.addEventListener("click", () => {
+    if (elements.sidebar.classList.contains("is-open")) closeSidebar();
+    else openSidebar();
+  });
+  elements.sidebarBackdrop.addEventListener("click", closeSidebar);
+  elements.clearChapterButton.addEventListener("click", () =>
+    selectChapter(null),
+  );
+
+  elements.themeButton.addEventListener("click", () => {
+    const nextTheme =
+      document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    applyTheme(nextTheme);
+    saveState();
+  });
+
+  elements.helpButton.addEventListener("click", () => {
+    elements.helpDialog.showModal();
+  });
+  elements.dialogCloseButton.addEventListener("click", () => {
+    elements.helpDialog.close();
+  });
+  elements.helpDialog.addEventListener("click", (event) => {
+    const bounds = elements.helpDialog.getBoundingClientRect();
+    const outside =
+      event.clientX < bounds.left ||
+      event.clientX > bounds.right ||
+      event.clientY < bounds.top ||
+      event.clientY > bounds.bottom;
+    if (outside) elements.helpDialog.close();
+  });
+
+  elements.resetButton.addEventListener("click", () => {
+    const shouldReset = window.confirm(
+      "确定清除全部收藏、学习状态和答题记录吗？此操作无法撤销。",
+    );
+    if (!shouldReset) return;
+    state.favorites.clear();
+    state.statuses = {};
+    saved = {};
+    currentId = null;
+    rebuildNavigation();
+    saveState();
+    renderSidebar();
+    renderPractice();
+    if (state.mode === "browse") renderBrowse();
+    showToast("学习记录已清除");
+  });
+
+  elements.brandHome.addEventListener("click", (event) => {
+    event.preventDefault();
+    selectedChapter = null;
+    currentId = null;
+    randomOrder = false;
+    elements.randomOrderButton.classList.remove("is-active");
+    elements.randomOrderButton.querySelector("span").textContent = "随机顺序";
+    rebuildNavigation();
+    renderSidebar();
+    setMode("practice");
+  });
+
+  elements.searchInput.addEventListener("input", (event) => {
+    window.clearTimeout(searchTimer);
+    const value = event.target.value;
+    searchTimer = window.setTimeout(() => {
+      browseQuery = value;
+      browseVisible = PAGE_SIZE;
+      renderBrowse();
+    }, 160);
+  });
+
+  elements.filterTabs.addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-filter]");
+    if (!button) return;
+    browseFilter = button.dataset.filter;
+    browseVisible = PAGE_SIZE;
+    $("button", elements.filterTabs).forEach((item) => {
+      item.classList.toggle("is-active", item === button);
+    });
+    renderBrowse();
+  });
+
+  elements.toggleAllAnswersButton.addEventListener("click", () => {
+    showAllListAnswers = !showAllListAnswers;
+    $(".list-answer", elements.questionList).forEach((answer) => {
+      answer.hidden = !showAllListAnswers;
+    });
+    $('.list-actions button[data-action="reveal"] span', elements.questionList).forEach(
+      (label) => {
+        label.textContent = showAllListAnswers ? "收起答案" : "显示答案";
+      },
+    );
+    elements.toggleAllAnswersButton.textContent = showAllListAnswers
+      ? "收起全部答案"
+      : "全部显示答案";
+  });
+
+  elements.loadMoreButton.addEventListener("click", () => {
+    browseVisible += PAGE_SIZE;
+    renderBrowse();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    const activeTag = document.activeElement?.tagName;
+    const isTyping =
+      activeTag === "INPUT" ||
+      activeTag === "TEXTAREA" ||
+      document.activeElement?.isContentEditable;
+
+    if (event.key === "/" && !isTyping && !elements.helpDialog.open) {
+      event.preventDefault();
+      setMode("browse");
+      return;
+    }
+
+    if (elements.helpDialog.open || isTyping || state.mode !== "practice") {
+      return;
+    }
+
+    if (event.code === "Space") {
+      event.preventDefault();
+      if (elements.answerPanel.hidden) revealAnswer();
+      else setAnswerVisible(false);
+    } else if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      moveQuestion(-1);
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      moveQuestion(1);
+    } else if (event.key.toLocaleLowerCase("en-US") === "f") {
+      event.preventDefault();
+      toggleFavorite(currentId);
+    } else if (event.key.toLocaleLowerCase("en-US") === "r") {
+      event.preventDefault();
+      drawRandomQuestion();
+    }
+  });
+
+  window.addEventListener("beforeunload", saveState);
+
+  rebuildNavigation();
+  renderSidebar();
+  renderPractice();
+})();
+
+</script>
+  </body>
+</html>
